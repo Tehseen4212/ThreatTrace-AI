@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment Variables / Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local datasets
+data/raw/
+data/processed/
+*.pdf
+
+# ML model files
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+
+# Neo4j local files
+neo4j/data/
+neo4j/logs/
+
+# Logs / Temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Frontend - future use
+node_modules/
+dist/
+build/
