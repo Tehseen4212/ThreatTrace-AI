@@ -1,1 +1,1 @@
-source_name,source_type,url,date_accessed,status,notes
+MITRE ATT&CK Enterprise,Structured CTI,https://github.com/mitre-attack/attack-stix-data,2026-08-08,Verified,Enterprise ATT&CK STIX 2.1 dataset used for threat actors, techniques, software and relationships
