@@ -1,1 +1,6 @@
-MITRE ATT&CK Enterprise,Structured CTI,https://github.com/mitre-attack/attack-stix-data,2026-08-08,Verified,Enterprise ATT&CK STIX 2.1 dataset used for threat actors, techniques, software and relationships
+source_id,source_name,source_type,source_url,access_date,related_threat_actor,status,availability,usage_notes
+SRC-001,MITRE ATT&CK Enterprise,Structured CTI,https://github.com/mitre-attack/attack-stix-data,2026-08-08,N/A,Verified,Available,"Enterprise ATT&CK STIX 2.1 data for threat actors, techniques, software, and relationships."
+SRC-002,CISA Known Exploited Vulnerabilities,Structured Vulnerability Data,https://www.cisa.gov/known-exploited-vulnerabilities-catalog,,N/A,Planned,Available,"Used for CVE and known-exploited-vulnerability enrichment and risk context."
+SRC-003,AlienVault OTX,CTI Feed,https://otx.alienvault.com/,,N/A,Planned,Available,"Used for public threat pulses and IOC enrichment such as hashes, domains, and IP addresses."
+SRC-004,Public Threat Reports / APT Notes,Threat Report Dataset,https://github.com/aptnotes/data,,N/A,Planned,Available,"Used for campaign descriptions, malware, targets, attack behaviour, and source evidence."
+SRC-005,MalwareBazaar,Malware Enrichment,https://bazaar.abuse.ch/,,N/A,Optional,Available,"Optional enrichment source for malware metadata and hashes when useful."
