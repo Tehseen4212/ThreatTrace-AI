@@ -140,8 +140,8 @@ The initial source registry is maintained in:
 The registry currently includes:
 
 - MITRE ATT&CK Enterprise — verified and available; primary structured CTI source.
-- CISA Known Exploited Vulnerabilities — planned; vulnerability enrichment.
-- AlienVault OTX — planned; IOC enrichment.
+- CISA Known Exploited Vulnerabilities — verified and available; vulnerability enrichment.
+- AlienVault OTX — verified and available; IOC enrichment.
 - Public Threat Reports / APTNotes — planned; campaign, malware, target and behaviour evidence.
 - MalwareBazaar — optional; malware metadata and hash enrichment.
 
