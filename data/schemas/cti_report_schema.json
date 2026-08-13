@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threattrace-ai.local/schema/cti-report.schema.json",
+  "title": "ThreatTrace AI CTI Report",
+  "description": "Normalized schema for cyber threat intelligence reports used by ThreatTrace AI NLP and knowledge graph modules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "source_name",
+    "report_title",
+    "source_url"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "description": "Unique identifier for the CTI report, such as RPT-001.",
+      "pattern": "^RPT-[0-9]{3,}$"
+    },
+    "source_name": {
+      "type": "string",
+      "description": "Name of the source or report publisher."
+    },
+    "report_title": {
+      "type": "string",
+      "description": "Original title of the CTI report."
+    },
+    "source_organization": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Organization responsible for publishing the report, when known."
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Original publication date in ISO 8601 format when available.",
+      "format": "date"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Original public URL or reference to the report.",
+      "format": "uri"
+    },
+    "threat_actors": {
+      "type": "array",
+      "description": "Threat actors associated with or mentioned in the report.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mitre_group_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "malware_software": {
+      "type": "array",
+      "description": "Malware, tools, or software associated with the report.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Entity type such as malware, tool, backdoor, or software."
+          },
+          "mitre_software_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "attack_techniques": {
+      "type": "array",
+      "description": "MITRE ATT&CK technique references identified in or mapped from the report.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "technique_id",
+          "technique_name"
+        ],
+        "properties": {
+          "technique_id": {
+            "type": "string",
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+          },
+          "technique_name": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Short supporting text or normalized evidence for the technique mapping."
+          }
+        }
+      }
+    },
+    "report_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Extracted and cleaned text from the original CTI report for downstream NLP processing."
+    },
+    "text_status": {
+      "type": "string",
+      "enum": [
+        "not_extracted",
+        "extracted",
+        "cleaned"
+      ],
+      "description": "Processing state of the report text."
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional notes about provenance, limitations, or processing."
+    }
+  }
+}
