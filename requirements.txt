@@ -1,3 +1,4 @@
 requests
 python-dotenv
 stix2==3.0.2
+pypdf
