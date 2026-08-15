@@ -46,3 +46,6 @@ Thumbs.db
 node_modules/
 dist/
 build/
+
+data/raw/cti/*.pdf
+desktop.ini
