@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreatTrace AI — Cyber Threat Intelligence Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="soc-theme">
+    <!-- Ambient SOC Cyber Depth Effects -->
+    <div class="ambient-cyber-grid"></div>
+    <div class="ambient-scanlines"></div>
+    <div class="ambient-glow-orb"></div>
+
+    <!-- App Top Navigation Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-group">
+                <div class="brand-logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V12C3 17.52 6.84 22.74 12 24C17.16 22.74 21 17.52 21 12V7L12 2Z" stroke="#2fe07d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 8V12L15 15" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">ThreatTrace AI</h1>
+                    <p class="brand-subtitle">Cyber Threat Intelligence &amp; MITRE ATT&amp;CK Mapping</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="system-status-text">SYSTEM READY</span>
+                </div>
+                <div class="status-badge">SOC Core v1.0</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Viewport -->
+    <main class="app-viewport">
+        <!-- Error State Banner -->
+        <div class="alert-box alert-error hidden" id="error-banner">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+                <h4 class="alert-title" id="error-title">Analysis Failed</h4>
+                <p class="alert-message" id="error-message">Unable to process the CTI report. Check backend logs for details.</p>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SCREEN 1: LANDING / UPLOAD (Clean, Focused, Centered SOC Card)
+             =================================================================== -->
+        <section class="screen-view active" id="screen-upload">
+            <div class="landing-card">
+                <!-- Corner HUD Accents -->
+                <div class="hud-corner top-left"></div>
+                <div class="hud-corner top-right"></div>
+                <div class="hud-corner bottom-left"></div>
+                <div class="hud-corner bottom-right"></div>
+
+                <div class="landing-header">
+                    <div class="landing-badge">CTI INGESTION ENGINE</div>
+                    <h2 class="landing-title">ThreatTrace AI</h2>
+                    <div class="landing-category">Cyber Threat Intelligence Platform</div>
+                    <p class="landing-desc">Analyze unstructured CTI reports and autonomously map adversary behavior to MITRE ATT&amp;CK techniques.</p>
+                </div>
+
+                <!-- Drag & Drop Zone -->
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept=".pdf" class="file-input-hidden">
+                    
+                    <div class="drop-zone-content" id="drop-zone-prompt">
+                        <div class="upload-icon-box">
+                            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <line x1="9" y1="15" x2="12" y2="12"></line>
+                                <line x1="15" y1="15" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div class="drop-primary">Drop CTI Report Here</div>
+                        <div class="drop-badge-hint">PDF Document</div>
+                        <div class="drop-secondary">or <span class="browse-link">browse filesystem</span></div>
+                    </div>
+
+                    <!-- Selected File State -->
+                    <div class="selected-file-view hidden" id="selected-file-view">
+                        <div class="file-info-block">
+                            <div class="pdf-badge">PDF</div>
+                            <div class="file-details">
+                                <span class="selected-filename" id="selected-filename">sample.pdf</span>
+                                <span class="selected-filesize" id="selected-filesize">0 KB</span>
+                            </div>
+                        </div>
+                        <button type="button" class="remove-file-btn" id="remove-file-btn" title="Remove file">✕</button>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button type="button" class="btn-primary" id="analyze-btn" disabled>
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-text">Analyze CTI Report</span>
+                </button>
+
+                <!-- Landing Footer Telemetry -->
+                <div class="landing-footer">
+                    <div class="footer-telemetry">
+                        <span class="status-dot"></span>
+                        <span class="footer-status-text">SYSTEM READY</span>
+                    </div>
+                    <div class="footer-meta">Enterprise Matrix v14.1 · 697 Techniques</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 2: ANALYSIS / LOADING (Uplink Sequence Visualization)
+             [UNTOUCHED - EXACT ORIGINAL LOADING SCREEN COMPONENT]
+             =================================================================== -->
+        <section class="screen-view hidden" id="screen-loading">
+            <div class="uplink-hud-container">
+                <!-- Corner HUD Accents -->
+                <div class="hud-corner top-left"></div>
+                <div class="hud-corner top-right"></div>
+                <div class="hud-corner bottom-left"></div>
+                <div class="hud-corner bottom-right"></div>
+
+                <!-- Top Telemetry Header -->
+                <div class="uplink-top-bar">
+                    <div class="uplink-node-info">
+                        <span class="pulse-indicator"></span>
+                        <span class="hud-dim">CORE //</span>
+                        <span class="hud-bright">THREATTRACE_AI</span>
+                    </div>
+                    <div class="uplink-telemetry-meta">
+                        <span class="hud-dim">PROTOCOL:</span> <span class="hud-highlight">CTI.INGEST.v2</span>
+                        <span class="hud-separator">|</span>
+                        <span class="hud-dim">STATUS:</span> <span class="hud-status-active" id="uplink-top-status">ACTIVE_PIPELINE</span>
+                    </div>
+                </div>
+
+                <!-- Central Holographic Core Display -->
+                <div class="uplink-core-visualizer">
+                    <div class="ring-system">
+                        <div class="ring outer-dashed-ring"></div>
+                        <div class="ring middle-segmented-ring"></div>
+                        <div class="ring inner-radar-ring">
+                            <div class="radar-beam"></div>
+                        </div>
+                        <div class="ring core-orbit-ring">
+                            <span class="orbit-node node-1"></span>
+                            <span class="orbit-node node-2"></span>
+                            <span class="orbit-node node-3"></span>
+                            <span class="orbit-node node-4"></span>
+                        </div>
+
+                        <div class="core-center-display">
+                            <div class="core-shield-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                                </svg>
+                            </div>
+                            <div class="core-percentage" id="uplink-percentage">00%</div>
+                            <div class="core-phase-tag" id="uplink-phase-tag">STAGE 01/04</div>
+                        </div>
+                    </div>
+
+                    <div class="uplink-status-block">
+                        <div class="uplink-main-title">THREATTRACE AI</div>
+                        <div class="uplink-stage-message" id="uplink-stage-message">INITIALIZING THREATTRACE CORE</div>
+                        
+                        <div class="uplink-progress-track">
+                            <div class="uplink-progress-bar" id="uplink-progress-bar"></div>
+                        </div>
+                        <div class="uplink-ticks">
+                            <span>0%</span>
+                            <span>25% [INGEST]</span>
+                            <span>50% [NORM]</span>
+                            <span>75% [ATT&CK]</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fixed-Height, Non-Overlapping Pipeline Terminal Feed -->
+                <div class="uplink-terminal-box">
+                    <div class="terminal-header">
+                        <span class="terminal-title">REAL-TIME CTI PIPELINE STREAM</span>
+                        <span class="terminal-sync" id="terminal-sync-status">● STREAM ACTIVE</span>
+                    </div>
+                    <div class="terminal-feed-wrapper">
+                        <div class="terminal-feed" id="uplink-terminal-feed">
+                            <div class="term-line active">> Initializing ThreatTrace CTI ingestion stream...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Telemetry Footer -->
+                <div class="uplink-bottom-bar">
+                    <div class="hud-meta-left">
+                        <span class="hud-dim">TARGET:</span> <span class="hud-val" id="uplink-target-file">DOCUMENT.PDF</span>
+                    </div>
+                    <div class="hud-meta-right">
+                        <span class="hud-dim">ATT&CK MATRIX:</span> <span class="hud-val">v14.1 ENTERPRISE</span>
+                        <span class="hud-separator">|</span>
+                        <span class="hud-dim">PARALLEL WORKERS:</span> <span class="hud-val">04</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 3: RESULTS / CTI ANALYSIS (Comprehensive SOC Findings)
+             =================================================================== -->
+        <section class="screen-view hidden" id="screen-results">
+            <div class="findings-container" id="findings-container">
+                <!-- Action Header Row -->
+                <div class="results-action-bar">
+                    <div class="results-header-title">
+                        <span class="status-badge-success">ANALYSIS COMPLETE</span>
+                        <span class="results-subtitle">Verified Cyber Threat Intelligence Findings</span>
+                    </div>
+                    <button type="button" class="btn-new-analysis" id="new-analysis-btn">
+                        <span>+ New Analysis</span>
+                    </button>
+                </div>
+
+                <!-- Summary Metrics Bar -->
+                <div class="summary-metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Report ID</span>
+                        <span class="metric-value font-mono" id="res-report-id">RPT-001</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Status</span>
+                        <span class="metric-value status-badge-success" id="res-status">ANALYZED</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Threat Actor</span>
+                        <span class="metric-value actor-highlight" id="res-threat-actor">APT28</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Techniques Identified</span>
+                        <span class="metric-value tech-highlight font-mono" id="res-technique-count">4</span>
+                    </div>
+                </div>
+
+                <!-- Report Overview Details -->
+                <div class="panel-card metadata-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="hud-dim">Report Information</span>
+                            <h3>Report Metadata &amp; Attribution</h3>
+                        </div>
+                        <span class="card-tag font-mono" id="res-filename-tag">FILENAME.PDF</span>
+                    </div>
+                    <div class="metadata-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Report Title</span>
+                            <span class="meta-value" id="res-title">APT Actors Chaining Vulnerabilities...</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Source Organization</span>
+                            <span class="meta-value" id="res-org">CISA</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Publication Date</span>
+                            <span class="meta-value font-mono" id="res-date">2020-10-09</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Source Reference</span>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="meta-link font-mono" id="res-source-url">View Original Report URL ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Associated Threat Actors Section -->
+                    <div class="actors-section">
+                        <span class="meta-label">Associated Threat Actors</span>
+                        <div class="actors-tags-list" id="res-actors-list">
+                            <span class="actor-pill">APT Actors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MITRE ATT&CK Findings Section -->
+                <div class="panel-card techniques-card">
+                    <div class="card-header">
+                        <div class="header-with-badge">
+                            <div class="card-title-group">
+                                <span class="hud-dim">ATT&CK Mappings</span>
+                                <h3>MITRE ATT&amp;CK Findings</h3>
+                            </div>
+                            <span class="count-badge font-mono" id="techniques-count-badge">4 Mapped</span>
+                        </div>
+                        <span class="card-tag">Enterprise Matrix</span>
+                    </div>
+
+                    <!-- Dynamic Techniques List -->
+                    <div class="techniques-list" id="techniques-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- Empty Techniques Warning (if 0 techniques found) -->
+                    <div class="no-techniques-msg hidden" id="no-techniques-msg">
+                        <p>No explicit ATT&amp;CK technique IDs or distinctive technique signatures were identified in this document.</p>
+                    </div>
+                </div>
+
+                <!-- Collapsible Pipeline Execution Trace & Data Lineage -->
+                <div class="panel-card trace-card">
+                    <details class="trace-details">
+                        <summary class="trace-summary">
+                            <span class="trace-title">Pipeline Execution Trace &amp; Data Lineage</span>
+                            <span class="trace-hint">Click to inspect stage metrics</span>
+                        </summary>
+                        <div class="trace-content" id="trace-content">
+                            <div class="trace-grid">
+                                <div class="trace-item">
+                                    <span class="trace-label">Stage 1: PDF Ingestion</span>
+                                    <span class="trace-val font-mono" id="trace-stage-1">9 pages extracted to extracted_reports.json</span>
+                                </div>
+                                <div class="trace-item">
+                                    <span class="trace-label">Stage 2: Text Preprocessing</span>
+                                    <span class="trace-val font-mono" id="trace-stage-2">Noise stripped to cleaned_reports.json</span>
+                                </div>
+                                <div class="trace-item">
+                                    <span class="trace-label">Stage 3: Report Normalization</span>
+                                    <span class="trace-val font-mono" id="trace-stage-3">Canonical JSON schema verified (Draft 2020-12)</span>
+                                </div>
+                                <div class="trace-item">
+                                    <span class="trace-label">Stage 4: Technique Mapping</span>
+                                    <span class="trace-val font-mono" id="trace-stage-4">697 active techniques catalog searched</span>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <span>ThreatTrace AI — Cyber Threat Intelligence Platform</span>
+            <span>Canonical Schema: <code>data/schemas/cti_report_schema.json</code></span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

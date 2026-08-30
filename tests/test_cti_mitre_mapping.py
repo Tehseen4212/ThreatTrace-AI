@@ -247,5 +247,94 @@ class TestCTIMITREMapping(unittest.TestCase):
         self.assertEqual(len(mapped_batch[1]["attack_techniques"]), 0)
 
 
+    # 17. Figure captions, footnotes, and generic IT terms are not mapped as false positives
+    def test_generic_terms_and_captions_rejected(self):
+        text = (
+            "Figure 12: Network service architecture showing IP addresses and server connections. "
+            "Footnote 41: This is a screen capture of the user login session. "
+            "The organization configured security software on domain accounts."
+        )
+        mapped = map_techniques_in_text(text, self.id_to_name, self.name_to_id)
+        # None of the generic terms or captions should become techniques
+        self.assertEqual(len(mapped), 0)
+
+    # 18. Context scoring selects active adversary behavior sentence over definition
+    def test_context_scoring_selects_adversary_behavior(self):
+        text = (
+            "In order to make a user's experience as seamless as possible, the Remote Desktop protocol requires client applications. "
+            "Over a two-year period, we observed APT1 actors logging into systems with Remote Desktop to execute commands."
+        )
+        mapped = map_techniques_in_text(text, self.id_to_name, self.name_to_id)
+        self.assertEqual(len(mapped), 1)
+        self.assertEqual(mapped[0]["technique_id"], "T1021.001")
+        self.assertIn("APT1 actors logging into", mapped[0]["evidence"])
+
+    # 19. Mitigation sections and defensive recommendations are filtered out as false positives
+    def test_mitigation_and_defensive_recommendations_rejected(self):
+        text = (
+            "MITIGATIONS\n"
+            "Implement multi-factor authentication (MFA) on all VPN connections to increase security.\n"
+            "Monitor network traffic for unexpected and unapproved protocols (e.g., Secure Shell [SSH], SMB, RDP).\n"
+            "Reset the Kerberos Ticket Granting Ticket (krbtgt) password to protect domain controllers.\n"
+            "Patch systems and equipment promptly and diligently to defend against adversary TTPs."
+        )
+        mapped = map_techniques_in_text(text, self.id_to_name, self.name_to_id)
+        self.assertEqual(len(mapped), 0)
+
+    # 20. Parent and sub-technique collisions are deduplicated in favor of specific sub-technique
+    def test_parent_subtechnique_deduplication(self):
+        text = (
+            "Actors obtained valid account credentials (Valid Accounts [T1078]). "
+            "Actors exploited CVE-2020-1472 to compromise domain controllers (Valid Accounts: Domain Accounts [T1078.002]). "
+            "Actors were observed using Remote Desktop Protocol (RDP) to access the environment."
+        )
+        mapped = map_techniques_in_text(text, self.id_to_name, self.name_to_id)
+        mapped_ids = [m["technique_id"] for m in mapped]
+
+        # Specific sub-technique T1078.002 should be present; parent T1078 should be collapsed
+        self.assertIn("T1078.002", mapped_ids)
+        self.assertNotIn("T1078", mapped_ids)
+        # RDP mapped to subtechnique T1021.001; parent T1021 not duplicated
+        self.assertIn("T1021.001", mapped_ids)
+        self.assertNotIn("T1021", mapped_ids)
+
+    # 21. Full CISA AA20-283A advisory end-to-end mapping precision
+    def test_aa20_283a_advisory_mapping_precision(self):
+        aa20_sample_text = (
+            "TECHNICAL DETAILS\n"
+            "Initial Access\n"
+            "APT threat actors are actively leveraging legacy vulnerabilities in internet-facing infrastructure "
+            "(Exploit Public-Facing Application [T1190], External Remote Services [T1133]) to gain initial access into systems.\n"
+            "Privilege Escalation\n"
+            "Actors have then been observed using legitimate remote access tools, such as VPN and Remote Desktop Protocol (RDP), "
+            "to access the environment with the compromised credentials.\n"
+            "This vulnerability could allow an unauthenticated attacker with network access to a domain controller "
+            "to completely compromise all AD identity services (Valid Accounts: Domain Accounts [T1078.002]).\n"
+            "MITIGATIONS\n"
+            "Implement multi-factor authentication (MFA) on all VPN connections to increase security.\n"
+            "Monitor network traffic for unexpected protocols (e.g., Secure Shell [SSH], SMB, RDP).\n"
+            "Reset the Kerberos Ticket Granting Ticket (krbtgt) password."
+        )
+        mapped = map_techniques_in_text(aa20_sample_text, self.id_to_name, self.name_to_id)
+        mapped_ids = [m["technique_id"] for m in mapped]
+
+        # Exactly 4 high-fidelity attacker behavior techniques
+        self.assertEqual(len(mapped), 4)
+        self.assertIn("T1021.001", mapped_ids)
+        self.assertIn("T1078.002", mapped_ids)
+        self.assertIn("T1133", mapped_ids)
+        self.assertIn("T1190", mapped_ids)
+
+        # Defensive mitigations must not be present
+        self.assertNotIn("T1556.006", mapped_ids)
+        self.assertNotIn("T1021", mapped_ids)
+        self.assertNotIn("T1078", mapped_ids)
+
+        for item in mapped:
+            self.assertTrue(len(item["evidence"]) > 10)
+            self.assertFalse(item["evidence"].startswith("TECHNICAL DETAILS"))
+            self.assertFalse(item["evidence"].startswith("Initial Access"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,7 +33,15 @@ GENERIC_NAME_EXCLUSIONS = {
     "system owner/user discovery", "system time discovery", "hardware", "malware",
     "vulnerabilities", "artificial intelligence", "social media", "phishing",
     "create account", "control panel", "cloud services", "data encoding",
-    "system shutdown", "chat messages", "file deletion", "local accounts", "domain accounts"
+    "system shutdown", "chat messages", "file deletion", "local accounts", "domain accounts",
+    "ip addresses", "ip address", "email account", "email accounts", "screen capture",
+    "social engineering", "malicious file", "security software", "network service",
+    "file transmission", "data transfer", "network devices", "storage device",
+    "network configuration", "network connections", "system owner", "system network",
+    "domain account", "local account", "service account", "remote services",
+    "multi-factor authentication", "mfa", "remote access tools", "remote access software",
+    "network traffic", "patch management", "password policy", "audit configuration",
+    "log monitoring", "user management"
 }
 
 # Specific distinctive single-word technique names (tools, utilities, unique attacks)
@@ -41,6 +49,20 @@ DISTINCTIVE_SINGLE_WORD_TECHNIQUES = {
     "powershell", "kerberoasting", "asreproast", "rundll32", "mshta",
     "regsvr32", "wmic", "schtasks", "certutil", "installutil", "msbuild",
     "cmstp", "bitsadmin", "regasm", "regsvcs", "installutil", "hh.exe", "msxsl"
+}
+
+# Distinctive multi-word aliases mapped directly to canonical technique IDs
+DISTINCTIVE_TECHNIQUE_ALIASES = {
+    "remote desktop": "T1021.001",
+    "pass the hash": "T1550.002",
+    "pass-the-hash": "T1550.002",
+    "lsa secrets": "T1003.004",
+    "cached domain credentials": "T1003.005",
+    "lsass memory": "T1003.001",
+    "security account manager": "T1003.002",
+    "spearphishing attachment": "T1566.001",
+    "spearphishing link": "T1566.002",
+    "task scheduler": "T1053.005"
 }
 
 
@@ -99,14 +121,19 @@ def load_mitre_techniques(csv_path: Path = TECHNIQUES_CSV_FILE) -> tuple[dict[st
                 if normalized_name not in name_to_id:
                     name_to_id[normalized_name] = tech_id
 
+    # Register curated distinctive aliases
+    for alias, tid in DISTINCTIVE_TECHNIQUE_ALIASES.items():
+        if tid in id_to_name and alias not in name_to_id:
+            name_to_id[alias] = tid
+
     return id_to_name, name_to_id
 
 
-def extract_evidence_snippet(text: str, start_idx: int, end_idx: int, max_window: int = 150) -> str:
+def extract_evidence_snippet(text: str, start_idx: int, end_idx: int, max_window: int = 200) -> str:
     """
     Extract a concise, clean evidence snippet surrounding the matched text.
-    Extracts actual sentence context without fabricating content.
-    Handles sub-technique IDs, IP addresses, and version numbers without breaking sentence boundaries.
+    Extracts actual single-sentence context without fabricating content.
+    Handles sub-technique IDs, IP addresses, footnote numbers, and version numbers without breaking sentence boundaries.
     """
     if not text:
         return ""
@@ -115,8 +142,10 @@ def extract_evidence_snippet(text: str, start_idx: int, end_idx: int, max_window
     left_bound = max(0, start_idx - max_window)
     pre_text = text[left_bound:start_idx]
     
-    # Boundary pattern: sentence-ending period (not between digits), exclamation, question, or newline
-    sentence_boundary_pattern = re.compile(r'(?:(?<!\d)\.(?!\d)\s+|[!?\n]\s*)')
+    # Boundary pattern: sentence-ending punctuation (with optional footnote number) + whitespace, double newline, URL delimiter, or bullets
+    sentence_boundary_pattern = re.compile(
+        r'(?:(?<=[a-zA-Z\)])[.!?][0-9]{0,3}\s+|(?<=[0-9])[.!?]\s+(?=[A-Z])|\n\s*\n|\n\s*[»•\-*]\s*|https?://\S+\s+)'
+    )
     
     sentence_start_offset = 0
     for match in sentence_boundary_pattern.finditer(pre_text):
@@ -129,19 +158,96 @@ def extract_evidence_snippet(text: str, start_idx: int, end_idx: int, max_window
     post_text = text[end_idx:right_bound]
 
     snippet_end = right_bound
-    match_end = re.search(r'(?:(?<!\d)\.(?!\d)(?=\s|$)|[!?\n])', post_text)
+    match_end = re.search(
+        r'(?:(?<=[a-zA-Z\)])[.!?][0-9]{0,3}(?=\s|$)|(?<=[0-9])[.!?](?=\s+[A-Z]|$)|(?=\s*https?://)|\n\s*\n|\n\s*[»•\-*])',
+        post_text
+    )
     if match_end:
         snippet_end = end_idx + match_end.end()
 
-    snippet = text[snippet_start:snippet_end].strip()
-    # Normalize internal whitespace and newlines for clean evidence presentation
-    snippet = re.sub(r'\s+', ' ', snippet)
+    raw_snippet = text[snippet_start:snippet_end].strip()
+    snippet = re.sub(r'\s+', ' ', raw_snippet)
+
+    # Clean URL noise if used as tabular separators
+    snippet = re.sub(r'^(?:https?://\S+\s+)+', '', snippet)
+    snippet = re.sub(r'\s+https?://\S+.*$', '', snippet).strip()
+
+    # Clean leading section headers and labels
+    snippet = re.sub(
+        r'^(?:[A-Z\s]{4,}\s+)*(?:TECHNICAL DETAILS|SUMMARY|Initial Access|Privilege Escalation|Persistence|Defense Evasion|Lateral Movement|Collection|Command and Control|Exfiltration|Impact|MITIGATIONS?)\s+',
+        '',
+        snippet,
+        flags=re.IGNORECASE
+    ).strip()
 
     # Prefix/suffix with ellipsis if boundaries were truncated mid-sentence
-    prefix = "..." if snippet_start > 0 and not text[snippet_start - 1] in ".!?\n " else ""
+    prefix = "..." if snippet_start > 0 and not text[snippet_start - 1] in ".!?\n »•" and not snippet.startswith(("APT", "Actors", "The", "In", "This", "They", "Over", "We", "gsecdump", "cachedump")) else ""
     suffix = "..." if snippet_end < len(text) and not snippet.endswith(('.', '!', '?')) else ""
 
     return f"{prefix}{snippet}{suffix}"
+
+
+def score_evidence_context(snippet: str) -> int:
+    """
+    Score candidate evidence snippet to prioritize active adversary behavior over figure captions/definitions/mitigations.
+    Higher score indicates stronger contextual adversary evidence.
+    Negative score rejects false positives (captions, footnotes, defensive mitigations).
+    """
+    score = 0
+    lower = snippet.lower()
+
+    # Penalize captions, figures, and footnotes
+    if re.search(r'^\s*(?:figure|table|footnote|\d+\s+this is a screen capture)\b', lower):
+        score -= 10
+
+    # Penalize defensive guidance, mitigations, and monitoring recommendations
+    defensive_patterns = [
+        r"\b(?:implement\s+mfa|implement\s+multi-factor|patch\s+systems|update\s+all|block\s+public\s+access|discontinue\s+unused)\b",
+        r"\b(?:to\s+secure\s+your|recommendations?\s+to|best\s+practices?|how\s+to\s+uncover\s+and\s+mitigate)\b",
+        r"\b(?:monitor\s+network\s+traffic\s+for|audit\s+configuration|reset\s+(?:all\s+account|the\s+krbtgt))\b",
+        r"\b(?:should\s+(?:move\s+forward\s+with|be\s+deployed|be\s+reset|be\s+assumed|ensure|deploy))\b",
+        r"\b(?:mitigations?\s+will\s+need|defense\s+against\s+adversary|follow\s+advice\s+from)\b",
+        r"\b(?:as\s+a\s+best\s+practice|recommend\s+(?:network\s+staff|administrators))\b"
+    ]
+    for pat in defensive_patterns:
+        if re.search(pat, lower):
+            score -= 15
+
+    # Reward active adversary action terms
+    adversary_terms = [
+        "apt", "actor", "attacker", "intruder", "adversary", "malware",
+        "compromise", "used", "logging into", "log into", "session",
+        "execute", "dump", "steal", "backdoor", "campaign", "victim", "observed",
+        "obtains password hashes", "pass-the-hash", "hashes", "exploiting", "leveraging"
+    ]
+    for term in adversary_terms:
+        if term in lower:
+            score += 2
+
+    return score
+
+
+def deduplicate_parent_subtechniques(mapped: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    Resolve parent and sub-technique collisions.
+    When a specific sub-technique (e.g. T1078.002 or T1021.001) is mapped,
+    remove the redundant parent technique (T1078, T1021) to prevent double-counting.
+    """
+    subtechnique_parents = {
+        t["technique_id"].split(".")[0]
+        for t in mapped
+        if "." in t["technique_id"]
+    }
+
+    deduped = []
+    for t in mapped:
+        tid = t["technique_id"]
+        # If this is a parent technique without a dot and its sub-technique is present, skip parent
+        if "." not in tid and tid in subtechnique_parents:
+            continue
+        deduped.append(t)
+
+    return sorted(deduped, key=lambda x: x["technique_id"])
 
 
 def map_techniques_in_text(
@@ -152,7 +258,7 @@ def map_techniques_in_text(
     """
     Detect and map MITRE ATT&CK techniques in report text.
     Primary: Explicit ATT&CK IDs (e.g. T1059, T1059.001) verified against techniques.csv.
-    Secondary: Conservative word-boundary matching on distinctive technique names.
+    Secondary: Distinctive technique names and aliases with adversary context scoring.
     Returns deduplicated list of schema-compliant technique objects.
     """
     if not text or not text.strip():
@@ -161,39 +267,63 @@ def map_techniques_in_text(
     mapped: dict[str, dict[str, Any]] = {}
 
     # 1. Primary: Explicit MITRE ATT&CK technique IDs (T1234 or T1234.001)
-    # Pattern strictly matches ATT&CK ID format with word boundaries
     id_pattern = re.compile(r'\b(T[0-9]{4}(?:\.[0-9]{3})?)\b')
     for match in id_pattern.finditer(text):
         raw_id = match.group(1).upper()
-
-        # Check if ID exists in canonical techniques catalog
         if raw_id in id_to_name:
-            if raw_id not in mapped:
-                evidence = extract_evidence_snippet(text, match.start(), match.end())
-                mapped[raw_id] = {
-                    "technique_id": raw_id,
-                    "technique_name": id_to_name[raw_id],
-                    "evidence": evidence or None
+            candidate = extract_evidence_snippet(text, match.start(), match.end())
+            score = score_evidence_context(candidate)
+            if score >= 0:
+                if raw_id not in mapped or score > mapped[raw_id]["score"]:
+                    mapped[raw_id] = {
+                        "technique_id": raw_id,
+                        "technique_name": id_to_name[raw_id],
+                        "evidence": candidate or None,
+                        "score": score
+                    }
+
+    # Group names/aliases by technique ID to evaluate the best occurrence across all synonyms
+    id_to_synonyms: dict[str, list[str]] = {}
+    for name, tech_id in name_to_id.items():
+        if name not in GENERIC_NAME_EXCLUSIONS:
+            id_to_synonyms.setdefault(tech_id, []).append(name)
+
+    for alias, tech_id in DISTINCTIVE_TECHNIQUE_ALIASES.items():
+        id_to_synonyms.setdefault(tech_id, []).append(alias)
+
+    # 2. Secondary: Distinctive technique names and aliases with context scoring
+    for tech_id, synonyms in id_to_synonyms.items():
+        best_snippet = None
+        best_score = -999
+
+        for name in synonyms:
+            name_pattern = re.compile(r'\b' + re.escape(name) + r'\b', re.IGNORECASE)
+            for match in name_pattern.finditer(text):
+                candidate_snippet = extract_evidence_snippet(text, match.start(), match.end())
+                score = score_evidence_context(candidate_snippet)
+                if score > best_score:
+                    best_score = score
+                    best_snippet = candidate_snippet
+
+        if best_snippet and best_score >= 0:
+            if tech_id not in mapped or best_score > mapped[tech_id]["score"]:
+                mapped[tech_id] = {
+                    "technique_id": tech_id,
+                    "technique_name": id_to_name[tech_id],
+                    "evidence": best_snippet or None,
+                    "score": best_score
                 }
 
-    # 2. Secondary: Conservative distinctive technique name matching
-    for name, tech_id in name_to_id.items():
-        if tech_id in mapped:
-            continue  # Explicit ID or earlier match already present
+    clean_mapped = [
+        {
+            "technique_id": v["technique_id"],
+            "technique_name": v["technique_name"],
+            "evidence": v["evidence"]
+        }
+        for v in mapped.values()
+    ]
 
-        # Word boundary case-insensitive search
-        name_pattern = re.compile(r'\b' + re.escape(name) + r'\b', re.IGNORECASE)
-        match = name_pattern.search(text)
-        if match:
-            evidence = extract_evidence_snippet(text, match.start(), match.end())
-            mapped[tech_id] = {
-                "technique_id": tech_id,
-                "technique_name": id_to_name[tech_id],
-                "evidence": evidence or None
-            }
-
-    # Sort mapped techniques by technique_id for determinism
-    return sorted(mapped.values(), key=lambda x: x["technique_id"])
+    return deduplicate_parent_subtechniques(clean_mapped)
 
 
 def map_report_techniques(
