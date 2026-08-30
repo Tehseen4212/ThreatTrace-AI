@@ -252,9 +252,9 @@ class TestCTIReportNormalization(unittest.TestCase):
             self.assertTrue(record["report_id"].startswith("RPT-"))
             self.assertIn(record["text_status"], ["not_extracted", "extracted", "cleaned"])
 
-        # Verify catalog records without matched files stay not_extracted
+        # Verify catalog records without matched files stay not_extracted (e.g. RPT-002)
         for record in normalized_records:
-            if record["report_id"] == "RPT-001":
+            if record["report_id"] == "RPT-002":
                 self.assertEqual(record["text_status"], "not_extracted")
                 self.assertIsNone(record["report_text"])
 

@@ -188,6 +188,114 @@ def validate_cti_record(record: dict[str, Any], schema: dict[str, Any]) -> None:
     )
 
 
+def extract_metadata_from_text(cleaned_report: dict[str, Any]) -> dict[str, Any]:
+    """
+    Extract high-fidelity metadata (title, date, organization, threat actors) directly from document text.
+    Used for uncataloged ingested documents to avoid placeholder defaults while maintaining strict provenance.
+    """
+    filename = cleaned_report.get("filename", "")
+    pages = cleaned_report.get("extracted_pages", [])
+    full_text = cleaned_report.get("full_cleaned_text", "")
+    p1_text = pages[0].get("text", "") if pages else ""
+
+    # 1. Derive Title and Date from page 1 / cover text
+    title_lines = []
+    pub_date = None
+
+    if p1_text:
+        raw_lines = [line.strip() for line in p1_text.split("\n") if line.strip()]
+        for line in raw_lines:
+            # Check for date pattern (e.g. October 9, 2020 or 2020-10-09)
+            if not pub_date:
+                m_date = re.search(r'\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})\b', line, re.IGNORECASE)
+                if m_date:
+                    try:
+                        from datetime import datetime
+                        dt = datetime.strptime(f"{m_date.group(1)} {m_date.group(2)} {m_date.group(3)}", "%B %d %Y")
+                        pub_date = dt.strftime("%Y-%m-%d")
+                        continue
+                    except ValueError:
+                        pass
+
+            # Skip metadata/classification labels in title extraction
+            if any(k in line.upper() for k in ["TLP:", "PRODUCT ID:", "CYBERSECURITY ADVISORY", "WWW."]):
+                continue
+            if line.upper().startswith(("SUMMARY", "EXECUTIVE SUMMARY", "CONTENTS")):
+                break
+
+            title_lines.append(line)
+
+    title = ""
+    if len(title_lines) >= 2 and len(title_lines[0]) <= 25 and not title_lines[0].endswith(":"):
+        title = title_lines[0] + ": " + " ".join(title_lines[1:])
+    elif title_lines:
+        title = " ".join(title_lines)
+
+    if not title or len(title) > 140:
+        # Fallback to clean filename title
+        stem = Path(filename).stem.replace("-", " ").replace("_", " ")
+        title = stem.title()
+
+    # 2. Derive Source Organization
+    source_org = None
+    org_patterns = [
+        (r"\bMandiant\b|\bFireEye\b", "Mandiant"),
+        (r"\bCISA\b|\bCybersecurity and Infrastructure Security Agency\b", "CISA"),
+        (r"\bESET\b", "ESET"),
+        (r"\bCrowdStrike\b", "CrowdStrike"),
+        (r"\bMicrosoft\b", "Microsoft"),
+        (r"\bUnit 42\b|\bPalo Alto Networks\b", "Palo Alto Networks / Unit 42"),
+        (r"\bSymantec\b", "Symantec"),
+        (r"\bTrend Micro\b", "Trend Micro"),
+        (r"\bKaspersky\b", "Kaspersky"),
+        (r"\bTalos\b|\bCisco Talos\b", "Cisco Talos"),
+        (r"\bRed Canary\b", "Red Canary"),
+        (r"\bSentinelOne\b", "SentinelOne"),
+        (r"\bDragos\b", "Dragos"),
+        (r"\bFBI\b", "FBI")
+    ]
+    for pattern, name in org_patterns:
+        if re.search(pattern, full_text[:5000], re.IGNORECASE):
+            source_org = name
+            break
+
+    # 3. Derive Threat Actors
+    threat_actors = []
+    actor_patterns = [
+        (r"\b(APT[0-9]{1,2})\b", False),
+        (r"\b(Lazarus Group|Lazarus|Kimsuky|Mustang Panda|FIN[0-9]{1,2}|Sandworm|Turla|Cozy Bear|Fancy Bear|Comment Crew)\b", False),
+        (r"\b(APT\s+actors?|advanced persistent threat(?:\s+\(APT\))?\s+actors?)\b", True)
+    ]
+    seen_actors = set()
+    for pat, is_generic_apt in actor_patterns:
+        for m in re.finditer(pat, full_text[:10000], re.IGNORECASE):
+            if is_generic_apt:
+                act_name = "APT Actors"
+                aliases = ["APT", "Advanced Persistent Threat"]
+            else:
+                act_name = m.group(1).upper() if m.group(1).lower().startswith(("apt", "fin")) else m.group(1)
+                aliases = []
+                if act_name == "APT1":
+                    for alias in ["Comment Crew", "Comment Group", "Unit 61398"]:
+                        if alias in full_text:
+                            aliases.append(alias)
+
+            if act_name not in seen_actors:
+                seen_actors.add(act_name)
+                threat_actors.append({
+                    "name": act_name,
+                    "aliases": aliases,
+                    "mitre_group_id": None
+                })
+
+    return {
+        "title": title,
+        "publication_date": pub_date,
+        "organization": source_org,
+        "threat_actors": threat_actors
+    }
+
+
 def normalize_all_reports(
     sources_rows: list[dict[str, str]],
     cleaned_reports: list[dict[str, Any]],
@@ -216,17 +324,22 @@ def normalize_all_reports(
     for i, extra_rep in enumerate(unmatched_cleaned):
         report_id = f"RPT-{current_count + i + 1:03d}"
         filename = extra_rep.get("filename", f"report_{i + 1}.pdf")
+        meta = extract_metadata_from_text(extra_rep)
+
         extra_row = {
             "source_id": report_id,
-            "source_name": filename,
-            "report_title": f"Uncataloged CTI Report: {filename}",
-            "source_organization": None,
-            "publication_date": None,
+            "source_name": meta["title"] or filename,
+            "report_title": meta["title"] or filename,
+            "source_organization": meta["organization"],
+            "publication_date": meta["publication_date"],
             "source_url": f"https://threattrace-ai.local/reports/{filename}",
             "related_threat_actor": None,
-            "usage_notes": f"Uncataloged CTI report ingested from {extra_rep.get('source', filename)}."
+            "usage_notes": f"Ingested CTI report from {extra_rep.get('source', filename)}."
         }
         record = normalize_cti_record(extra_row, extra_rep, default_id=report_id)
+        if meta["threat_actors"]:
+            record["threat_actors"] = meta["threat_actors"]
+
         validate_cti_record(record, schema)
         normalized_records.append(record)
 
