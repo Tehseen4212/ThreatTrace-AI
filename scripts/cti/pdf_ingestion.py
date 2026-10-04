@@ -62,9 +62,14 @@ def extract_pdf(pdf_path: Path) -> dict:
                     }
                 )
 
+        try:
+            source_path = str(pdf_path.relative_to(PROJECT_ROOT))
+        except ValueError:
+            source_path = str(pdf_path)
+
         return {
             "filename": pdf_path.name,
-            "source": str(pdf_path.relative_to(PROJECT_ROOT)),
+            "source": source_path,
             "page_count": len(reader.pages),
             "extracted_pages": pages,
             "failed_pages": failed_pages,
@@ -72,9 +77,14 @@ def extract_pdf(pdf_path: Path) -> dict:
         }
 
     except Exception as error:
+        try:
+            source_path = str(pdf_path.relative_to(PROJECT_ROOT))
+        except ValueError:
+            source_path = str(pdf_path)
+
         return {
             "filename": pdf_path.name,
-            "source": str(pdf_path.relative_to(PROJECT_ROOT)),
+            "source": source_path,
             "page_count": 0,
             "extracted_pages": [],
             "failed_pages": [],
@@ -83,17 +93,24 @@ def extract_pdf(pdf_path: Path) -> dict:
         }
 
 
-def main():
+def main(input_dir: Path | str | None = None, output_file: Path | str | None = None):
+    in_dir = Path(input_dir) if input_dir else INPUT_DIR
+    out_file = Path(output_file) if output_file else OUTPUT_FILE
+    out_dir = out_file.parent
+
     print("Starting CTI PDF ingestion...")
 
-    INPUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    in_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    pdf_files = sorted(INPUT_DIR.glob("*.pdf"))
+    pdf_files = sorted(in_dir.glob("*.pdf"))
 
     if not pdf_files:
-        print(f"No PDF files found in: {INPUT_DIR}")
-        return
+        print(f"No PDF files found in: {in_dir}")
+        empty_output = {"total_reports": 0, "reports": []}
+        with out_file.open("w", encoding="utf-8") as file:
+            json.dump(empty_output, file, indent=2, ensure_ascii=False)
+        return empty_output
 
     reports = []
 
@@ -107,7 +124,7 @@ def main():
         "reports": reports
     }
 
-    with OUTPUT_FILE.open("w", encoding="utf-8") as file:
+    with out_file.open("w", encoding="utf-8") as file:
         json.dump(output, file, indent=2, ensure_ascii=False)
 
     successful = sum(
@@ -121,7 +138,8 @@ def main():
     print(f"Total PDFs: {len(reports)}")
     print(f"Successful: {successful}")
     print(f"Failed: {failed}")
-    print(f"Output: {OUTPUT_FILE}")
+    print(f"Output: {out_file}")
+    return output
 
 
 if __name__ == "__main__":

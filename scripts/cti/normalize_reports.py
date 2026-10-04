@@ -346,24 +346,35 @@ def normalize_all_reports(
     return normalized_records
 
 
-def main():
+def main(
+    input_cleaned_file: Path | str | None = None,
+    output_file: Path | str | None = None,
+    sources_file: Path | str | None = None,
+    schema_file: Path | str | None = None
+):
+    in_cleaned = Path(input_cleaned_file) if input_cleaned_file else INPUT_CLEANED_FILE
+    out_file = Path(output_file) if output_file else OUTPUT_FILE
+    src_file = Path(sources_file) if sources_file else INPUT_SOURCES_FILE
+    sch_file = Path(schema_file) if schema_file else SCHEMA_FILE
+    out_dir = out_file.parent
+
     print("Starting CTI report normalization pipeline...")
 
     # 1. Load canonical schema
-    schema = load_json_schema(SCHEMA_FILE)
+    schema = load_json_schema(sch_file)
 
     # 2. Load sources metadata registry
-    sources_rows = load_sources_registry(INPUT_SOURCES_FILE)
+    sources_rows = load_sources_registry(src_file)
 
     # 3. Load preprocessed cleaned reports
-    cleaned_reports = load_cleaned_reports(INPUT_CLEANED_FILE)
+    cleaned_reports = load_cleaned_reports(in_cleaned)
 
     # 4. Normalize and validate all records
     normalized_records = normalize_all_reports(sources_rows, cleaned_reports, schema)
 
     # 5. Save output file
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    with OUTPUT_FILE.open("w", encoding="utf-8") as f:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with out_file.open("w", encoding="utf-8") as f:
         json.dump(normalized_records, f, indent=2, ensure_ascii=False)
 
     # 6. Summary reporting
@@ -380,7 +391,8 @@ def main():
     print(f"  - Status 'extracted': {extracted_count}")
     print(f"  - Status 'not_extracted': {not_extracted_count}")
     print(f"All {len(normalized_records)} records successfully validated against canonical JSON schema.")
-    print(f"Output File: {OUTPUT_FILE}")
+    print(f"Output File: {out_file}")
+    return normalized_records
 
 
 if __name__ == "__main__":

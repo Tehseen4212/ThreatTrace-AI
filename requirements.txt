@@ -1,6 +1,27 @@
-requests
-python-dotenv
-stix2==3.0.2
-pypdf
-jsonschema
-flask
+# ThreatTrace AI — Production & Research Dependencies
+
+# Web API & Server
+flask>=3.0.0
+flask-cors>=4.0.0
+werkzeug>=3.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Document Ingestion & Schema Validation
+pypdf>=4.0.0
+jsonschema>=4.20.0
+stix2>=3.0.2
+pyyaml>=6.0
+
+# Graph & Network Analysis
+networkx>=3.2.0
+
+# Natural Language Processing & Machine Learning
+sentence-transformers>=3.0.0
+torch>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+
+# Testing & Quality Assurance
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

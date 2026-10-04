@@ -1,0 +1,527 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "ThreatTrace AI Cross-Report Campaign Correlation & Hidden Link Benchmark Corpus",
+    "created_at": "2026-10-04",
+    "total_reports": 10,
+    "purpose": "Evaluation dataset for cross-report correlation scoring, hidden link detection (different vendor naming), and negative control validation."
+  },
+  "reports": [
+    {
+      "report_id": "CORR-SOLARWINDS-MANDIANT",
+      "report_title": "Mandiant: Highly Sophisticated Actor UNC2452 Compromises SolarWinds Orion Software Supply Chain",
+      "source_organization": "Mandiant",
+      "source_url": "https://www.mandiant.com/resources/blog/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor",
+      "publication_date": "2020-12-13",
+      "threat_actors": [
+        {
+          "name": "UNC2452",
+          "aliases": ["UNC2452"],
+          "mitre_group_id": null
+        }
+      ],
+      "malware_software": ["SUNBURST", "TEARDROP", "Raindrop"],
+      "target_sectors": ["Government", "Technology", "Telecommunications"],
+      "target_countries": ["United States", "United Kingdom", "Belgium"],
+      "cves": ["CVE-2020-10148"],
+      "attack_techniques": [
+        {
+          "technique_id": "T1195.002",
+          "technique_name": "Compromise Software Supply Chain",
+          "confidence": 0.95,
+          "evidence": "inserted malicious backdoor into SolarWinds Orion platform software update releases"
+        },
+        {
+          "technique_id": "T1574.002",
+          "technique_name": "DLL Side-Loading",
+          "confidence": 0.92,
+          "evidence": "TEARDROP dropper payload executes via DLL side-loading alongside legitimate processes"
+        },
+        {
+          "technique_id": "T1055",
+          "technique_name": "Process Injection",
+          "confidence": 0.90,
+          "evidence": "SUNBURST injected its operational thread into legitimate system processes"
+        },
+        {
+          "technique_id": "T1078.004",
+          "technique_name": "Cloud Accounts",
+          "confidence": 0.92,
+          "evidence": "adversaries leveraged compromised administrative cloud tokens across Microsoft 365 environments"
+        },
+        {
+          "technique_id": "T1560",
+          "technique_name": "Archive Collected Data",
+          "confidence": 0.85,
+          "evidence": "compressed collected internal documents into encrypted archives prior to staging"
+        },
+        {
+          "technique_id": "T1027",
+          "technique_name": "Obfuscated Files or Information",
+          "confidence": 0.88,
+          "evidence": "SUNBURST employed custom steganographic encoding and hashing to mask C2 communication strings"
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "confidence": 0.80,
+          "evidence": "executed PowerShell commands to modify directory sync configurations"
+        }
+      ],
+      "notes": "Early Mandiant writeup using uncategorized cluster name UNC2452."
+    },
+    {
+      "report_id": "CORR-SOLARWINDS-CISA",
+      "report_title": "CISA AA20-352A: Advanced Persistent Threat Compromise of Government Agencies and Critical Infrastructure",
+      "source_organization": "CISA / FBI / NSA",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a",
+      "publication_date": "2020-12-17",
+      "threat_actors": [
+        {
+          "name": "APT29",
+          "aliases": ["Cozy Bear", "SVR", "Nobelium"],
+          "mitre_group_id": "G0016"
+        }
+      ],
+      "malware_software": ["SUNBURST", "TEARDROP", "SolarMarker"],
+      "target_sectors": ["Government", "Defense", "Information Technology", "Energy"],
+      "target_countries": ["United States"],
+      "cves": ["CVE-2020-10148"],
+      "attack_techniques": [
+        {
+          "technique_id": "T1195.002",
+          "technique_name": "Compromise Software Supply Chain",
+          "confidence": 0.96,
+          "evidence": "APT actors compromised the software build pipeline of SolarWinds Orion network management tools"
+        },
+        {
+          "technique_id": "T1574.002",
+          "technique_name": "DLL Side-Loading",
+          "confidence": 0.90,
+          "evidence": "secondary droppers utilized DLL side-loading to execute memory-only payloads"
+        },
+        {
+          "technique_id": "T1055",
+          "technique_name": "Process Injection",
+          "confidence": 0.88,
+          "evidence": "injected malicious code into running service host processes to evade endpoint sensors"
+        },
+        {
+          "technique_id": "T1078.004",
+          "technique_name": "Cloud Accounts",
+          "confidence": 0.94,
+          "evidence": "forged SAML authentication tokens using compromised token-signing certificates to access cloud mailboxes"
+        },
+        {
+          "technique_id": "T1134",
+          "technique_name": "Access Token Manipulation",
+          "confidence": 0.91,
+          "evidence": "manipulated OAuth permissions and token claims in Azure Active Directory"
+        },
+        {
+          "technique_id": "T1027",
+          "technique_name": "Obfuscated Files or Information",
+          "confidence": 0.87,
+          "evidence": "obfuscated C2 domains mimicking Orion improvement program telemetry"
+        }
+      ],
+      "notes": "US Government advisory attributing the SolarWinds activity to Russian SVR / APT29."
+    },
+    {
+      "report_id": "CORR-SOLARWINDS-MICROSOFT",
+      "report_title": "Microsoft Security: Deep Dive into Solorigate Second-Stage In-Memory Teardrop and Raindrop Artifacts",
+      "source_organization": "Microsoft MSTIC",
+      "source_url": "https://www.microsoft.com/security/blog/2021/01/20/deep-dive-into-solorigate-second-stage/",
+      "publication_date": "2021-01-20",
+      "threat_actors": [
+        {
+          "name": "NOBELIUM",
+          "aliases": ["Midnight Blizzard", "UNC2452"],
+          "mitre_group_id": "G0016"
+        }
+      ],
+      "malware_software": ["Solorigate", "Teardrop", "Raindrop", "Cobalt Strike"],
+      "target_sectors": ["Technology", "Government", "Consulting"],
+      "target_countries": ["United States", "Germany"],
+      "cves": ["CVE-2020-10148"],
+      "attack_techniques": [
+        {
+          "technique_id": "T1574.002",
+          "technique_name": "DLL Side-Loading",
+          "confidence": 0.95,
+          "evidence": "Raindrop backdoor deployed as a DLL side-loaded by third-party management utilities"
+        },
+        {
+          "technique_id": "T1055",
+          "technique_name": "Process Injection",
+          "confidence": 0.93,
+          "evidence": "executed customized Cobalt Strike beacon within hijacked thread execution context"
+        },
+        {
+          "technique_id": "T1078.004",
+          "technique_name": "Cloud Accounts",
+          "confidence": 0.89,
+          "evidence": "compromised federated identity configurations to maintain persistent cloud tenant access"
+        },
+        {
+          "technique_id": "T1134",
+          "technique_name": "Access Token Manipulation",
+          "confidence": 0.90,
+          "evidence": "manipulated access tokens to elevate privileges across on-premise and hybrid cloud nodes"
+        },
+        {
+          "technique_id": "T1027",
+          "technique_name": "Obfuscated Files or Information",
+          "confidence": 0.86,
+          "evidence": "payloads encrypted with multi-byte XOR keys and custom RC4 variants"
+        }
+      ],
+      "notes": "Microsoft technical breakdown using actor codename NOBELIUM."
+    },
+    {
+      "report_id": "CORR-VOLTTYPHOON-CISA",
+      "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+      "source_organization": "CISA / NSA / FBI",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "publication_date": "2024-02-07",
+      "threat_actors": [
+        {
+          "name": "Volt Typhoon",
+          "aliases": ["BRONZE SILHOUETTE", "Vanguard Panda"],
+          "mitre_group_id": "G1017"
+        }
+      ],
+      "malware_software": ["KV-Botnet", "Fast Reverse Proxy"],
+      "target_sectors": ["Critical Infrastructure", "Communications", "Energy", "Transportation", "Water"],
+      "target_countries": ["United States", "Guam"],
+      "cves": ["CVE-2023-46805", "CVE-2024-21887"],
+      "attack_techniques": [
+        {
+          "technique_id": "T1078",
+          "technique_name": "Valid Accounts",
+          "confidence": 0.95,
+          "evidence": "gained access by utilizing valid administrator credentials obtained via VPN appliance exploits"
+        },
+        {
+          "technique_id": "T1110.003",
+          "technique_name": "Password Spraying",
+          "confidence": 0.90,
+          "evidence": "conducted low-and-slow password spraying against external services"
+        },
+        {
+          "technique_id": "T1021.001",
+          "technique_name": "Remote Desktop Protocol",
+          "confidence": 0.92,
+          "evidence": "established RDP sessions over compromised perimeter devices for lateral traversal"
+        },
+        {
+          "technique_id": "T1003.003",
+          "technique_name": "NTDS",
+          "confidence": 0.94,
+          "evidence": "extracted Active Directory database ntds.dit using ntdsutil command-line utility"
+        },
+        {
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "confidence": 0.88,
+          "evidence": "created scheduled tasks with schtasks to maintain stealthy persistence"
+        },
+        {
+          "technique_id": "T1140",
+          "technique_name": "Deobfuscate/Decode Files or Information",
+          "confidence": 0.85,
+          "evidence": "decoded staged configuration payloads using certutil.exe"
+        }
+      ],
+      "notes": "CISA advisory on Chinese Volt Typhoon targeting critical infrastructure."
+    },
+    {
+      "report_id": "CORR-VOLTTYPHOON-MICROSOFT",
+      "report_title": "Microsoft Threat Intelligence: Volt Typhoon Targets US Critical Infrastructure with Living-off-the-Land",
+      "source_organization": "Microsoft",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-black-lotus-stealth/",
+      "publication_date": "2023-05-24",
+      "threat_actors": [
+        {
+          "name": "Volt Typhoon",
+          "aliases": ["Dev-0391"],
+          "mitre_group_id": "G1017"
+        }
+      ],
+      "malware_software": ["Fast Reverse Proxy"],
+      "target_sectors": ["Critical Infrastructure", "Maritime", "Government", "Utilities"],
+      "target_countries": ["United States"],
+      "cves": ["CVE-2023-46805"],
+      "attack_techniques": [
+        {
+          "technique_id": "T1078",
+          "technique_name": "Valid Accounts",
+          "confidence": 0.94,
+          "evidence": "leveraged existing administrative domain credentials for all interactive sessions"
+        },
+        {
+          "technique_id": "T1021.001",
+          "technique_name": "Remote Desktop Protocol",
+          "confidence": 0.90,
+          "evidence": "relied on RDP for lateral movement without placing custom binary tools on disk"
+        },
+        {
+          "technique_id": "T1003.003",
+          "technique_name": "NTDS",
+          "confidence": 0.92,
+          "evidence": "harvested domain password hashes by dumping the NTDS database"
+        },
+        {
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "confidence": 0.86,
+          "evidence": "scheduled script executions via native Windows task scheduler"
+        },
+        {
+          "technique_id": "T1140",
+          "technique_name": "Deobfuscate/Decode Files or Information",
+          "confidence": 0.84,
+          "evidence": "utilized certutil -decode to reconstruct PowerShell scripts in memory"
+        }
+      ],
+      "notes": "Microsoft initial intelligence disclosure on Volt Typhoon."
+    },
+    {
+      "report_id": "CORR-MUDDYWATER-CISA",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors MuddyWater Conduct Cyber Espionage",
+      "source_organization": "CISA / FBI / US Cyber Command",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-040a",
+      "publication_date": "2022-02-24",
+      "threat_actors": [
+        {
+          "name": "MuddyWater",
+          "aliases": ["MERCURY", "Static Kitten", "TEMP.Zagros"],
+          "mitre_group_id": "G0069"
+        }
+      ],
+      "malware_software": ["ScreenConnect", "RemoteUtilities", "PowGoop"],
+      "target_sectors": ["Government", "Telecommunications", "Defense", "Oil and Gas"],
+      "target_countries": ["Israel", "Saudi Arabia", "Turkey", "United Arab Emirates"],
+      "cves": ["CVE-2020-0688"],
+      "attack_techniques": [
+        {
+          "technique_id": "T1566.002",
+          "technique_name": "Spearphishing Link",
+          "confidence": 0.92,
+          "evidence": "distributed malicious PDF documents with embedded links to download hosted macro archives"
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "confidence": 0.90,
+          "evidence": "executed multi-stage obfuscated PowerShell scripts to establish initial beaconing"
+        },
+        {
+          "technique_id": "T1219",
+          "technique_name": "Remote Access Software",
+          "confidence": 0.94,
+          "evidence": "installed legitimate ScreenConnect and RemoteUtilities software for persistent interactive access"
+        },
+        {
+          "technique_id": "T1218.010",
+          "technique_name": "Regsvr32",
+          "confidence": 0.88,
+          "evidence": "executed DLL components using regsvr32 to bypass application whitelisting"
+        },
+        {
+          "technique_id": "T1547.001",
+          "technique_name": "Registry Run Keys / Startup Folder",
+          "confidence": 0.85,
+          "evidence": "configured registry Run keys to ensure payload relaunch on user login"
+        },
+        {
+          "technique_id": "T1071.004",
+          "technique_name": "DNS",
+          "confidence": 0.91,
+          "evidence": "communicated with command servers by tunneling base64 encoded messages over DNS queries"
+        }
+      ],
+      "notes": "CISA advisory detailing Iranian MOIS threat group MuddyWater."
+    },
+    {
+      "report_id": "CORR-BLACKCAT-UNIT42",
+      "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Technical Analysis",
+      "source_organization": "Palo Alto Networks Unit 42",
+      "source_url": "https://unit42.paloaltonetworks.com/blackcat-ransomware/",
+      "publication_date": "2022-01-27",
+      "threat_actors": [
+        {
+          "name": "ALPHV",
+          "aliases": ["BlackCat", "Noberus"],
+          "mitre_group_id": null
+        }
+      ],
+      "malware_software": ["BlackCat", "Mimikatz"],
+      "target_sectors": ["Healthcare", "Manufacturing", "Finance", "Retail"],
+      "target_countries": ["United States", "Germany", "France"],
+      "cves": [],
+      "attack_techniques": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "confidence": 0.90,
+          "evidence": "delivered ISO container attachments with embedded LNK shortcuts"
+        },
+        {
+          "technique_id": "T1218.011",
+          "technique_name": "Rundll32",
+          "confidence": 0.88,
+          "evidence": "executed rundll32.exe to launch the Rust ransomware loader"
+        },
+        {
+          "technique_id": "T1482",
+          "technique_name": "Domain Trust Discovery",
+          "confidence": 0.86,
+          "evidence": "enumerated enterprise Active Directory domain trust relationships"
+        },
+        {
+          "technique_id": "T1003.002",
+          "technique_name": "Security Account Manager",
+          "confidence": 0.89,
+          "evidence": "dumped local SAM database to harvest administrative credentials"
+        },
+        {
+          "technique_id": "T1003.004",
+          "technique_name": "LSA Secrets",
+          "confidence": 0.91,
+          "evidence": "extracted LSA secrets using Mimikatz"
+        },
+        {
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery",
+          "confidence": 0.95,
+          "evidence": "deleted volume shadow copies using vssadmin and disabled recovery options with bcdedit"
+        },
+        {
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact",
+          "confidence": 0.98,
+          "evidence": "encrypted all connected network and local storage volumes using ChaCha20/AES"
+        }
+      ],
+      "notes": "Negative control: Ransomware operation with distinctive credential & impact techniques."
+    },
+    {
+      "report_id": "CORR-GAMAREDON-ESET",
+      "report_title": "ESET: Gamaredon Group Targeting Ukrainian Government Entities",
+      "source_organization": "ESET",
+      "source_url": "https://www.welivesecurity.com/2022/06/16/gamaredon-new-tools-ukraine/",
+      "publication_date": "2022-06-16",
+      "threat_actors": [
+        {
+          "name": "Gamaredon",
+          "aliases": ["Armageddon", "Primitive Bear", "Shuckworm"],
+          "mitre_group_id": "G0047"
+        }
+      ],
+      "malware_software": ["Pterodo", "UltraVNC"],
+      "target_sectors": ["Government", "Military", "Law Enforcement"],
+      "target_countries": ["Ukraine"],
+      "cves": [],
+      "attack_techniques": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "confidence": 0.92,
+          "evidence": "emailed malicious Word documents containing embedded VBA template injection"
+        },
+        {
+          "technique_id": "T1059.005",
+          "technique_name": "Visual Basic",
+          "confidence": 0.90,
+          "evidence": "executed heavily obfuscated VBScript and VBA payload droppers"
+        },
+        {
+          "technique_id": "T1547.001",
+          "technique_name": "Registry Run Keys / Startup Folder",
+          "confidence": 0.88,
+          "evidence": "placed VBS scripts into user startup folders and created HKCU Run keys"
+        },
+        {
+          "technique_id": "T1102.001",
+          "technique_name": "Dead Drop Resolver",
+          "confidence": 0.94,
+          "evidence": "queried public Telegram channels to resolve rotating C2 IP addresses"
+        },
+        {
+          "technique_id": "T1113",
+          "technique_name": "Screen Capture",
+          "confidence": 0.92,
+          "evidence": "periodically captured desktop screenshots and uploaded them to C2"
+        },
+        {
+          "technique_id": "T1560.001",
+          "technique_name": "Archive via Utility",
+          "confidence": 0.86,
+          "evidence": "bundled stolen files using command-line RAR utility"
+        },
+        {
+          "technique_id": "T1071.001",
+          "technique_name": "Web Protocols",
+          "confidence": 0.84,
+          "evidence": "exfiltrated staged RAR archives over plain HTTP POST requests"
+        }
+      ],
+      "notes": "Espionage operation with Telegram dead-drop and screen capture signature techniques."
+    },
+    {
+      "report_id": "CORR-GENERIC-COMMODITY-A",
+      "report_title": "Generic Phishing Incident Report 2024-A",
+      "source_organization": "ACME SOC",
+      "source_url": "internal://soc/ticket-2024-0102",
+      "publication_date": "2024-01-02",
+      "threat_actors": [],
+      "malware_software": [],
+      "target_sectors": ["Retail"],
+      "target_countries": ["United States"],
+      "cves": [],
+      "attack_techniques": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "confidence": 0.80,
+          "evidence": "phishing email with invoice attachment"
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "confidence": 0.80,
+          "evidence": "powershell script downloaded batch file"
+        }
+      ],
+      "notes": "Synthetic commodity-only negative control A (only common TTPs)."
+    },
+    {
+      "report_id": "CORR-GENERIC-COMMODITY-B",
+      "report_title": "Generic Phishing Incident Report 2024-B",
+      "source_organization": "Global Bank SOC",
+      "source_url": "internal://soc/ticket-2024-0199",
+      "publication_date": "2024-01-05",
+      "threat_actors": [],
+      "malware_software": [],
+      "target_sectors": ["Finance"],
+      "target_countries": ["United Kingdom"],
+      "cves": [],
+      "attack_techniques": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "confidence": 0.80,
+          "evidence": "phishing email with payment receipt"
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "confidence": 0.80,
+          "evidence": "powershell command line executed"
+        }
+      ],
+      "notes": "Synthetic commodity-only negative control B (only common TTPs)."
+    }
+  ]
+}

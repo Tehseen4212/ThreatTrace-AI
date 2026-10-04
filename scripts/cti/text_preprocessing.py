@@ -302,20 +302,24 @@ def preprocess_reports(input_data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def main():
+def main(input_file: Path | str | None = None, output_file: Path | str | None = None):
+    in_file = Path(input_file) if input_file else INPUT_FILE
+    out_file = Path(output_file) if output_file else OUTPUT_FILE
+    out_dir = out_file.parent
+
     print("Starting CTI text preprocessing pipeline...")
 
-    if not INPUT_FILE.exists():
-        print(f"Error: Input file not found at {INPUT_FILE}")
+    if not in_file.exists():
+        print(f"Error: Input file not found at {in_file}")
         return
 
-    with INPUT_FILE.open("r", encoding="utf-8") as f:
+    with in_file.open("r", encoding="utf-8") as f:
         input_data = json.load(f)
 
     result = preprocess_reports(input_data)
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    with OUTPUT_FILE.open("w", encoding="utf-8") as f:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with out_file.open("w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
 
     print()
@@ -327,7 +331,8 @@ def main():
     print(f"Total Pages Processed: {result['total_pages_processed']}")
     print(f"Original Characters: {result['processing_summary']['total_original_characters']}")
     print(f"Cleaned Characters: {result['processing_summary']['total_cleaned_characters']}")
-    print(f"Output File: {OUTPUT_FILE}")
+    print(f"Output File: {out_file}")
+    return result
 
 
 if __name__ == "__main__":

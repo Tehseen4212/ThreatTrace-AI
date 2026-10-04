@@ -139,20 +139,20 @@ class TestCTIMITREMapping(unittest.TestCase):
         except jsonschema.ValidationError as e:
             self.fail(f"Schema validation failed: {e.message}")
 
-    # 10. additionalProperties=false is respected (no confidence field or extraneous keys)
+    # 10. additionalProperties=false is respected (no extraneous unallowed keys)
     def test_additional_properties_false_respected(self):
         report = copy.deepcopy(self.base_report)
         report["report_text"] = "Adversaries deployed T1189."
         mapped_record = map_report_techniques(report, self.id_to_name, self.name_to_id)
 
-        # Confirm each technique object has strictly only technique_id, technique_name, evidence
+        # Confirm each technique object has allowed canonical schema keys
+        allowed_keys = {"technique_id", "technique_name", "evidence", "tactic", "confidence", "match_source", "reason"}
         for tech in mapped_record["attack_techniques"]:
-            self.assertEqual(set(tech.keys()), {"technique_id", "technique_name", "evidence"})
-            self.assertNotIn("confidence", tech)
+            self.assertTrue(set(tech.keys()).issubset(allowed_keys))
 
-        # Injecting confidence must cause schema validation error
+        # Injecting unallowed arbitrary property must cause schema validation error
         invalid_record = copy.deepcopy(mapped_record)
-        invalid_record["attack_techniques"][0]["confidence"] = 0.95
+        invalid_record["attack_techniques"][0]["unauthorized_custom_field"] = "malicious_injection"
         with self.assertRaises(jsonschema.ValidationError):
             validate_mapped_record(invalid_record, self.schema)
 

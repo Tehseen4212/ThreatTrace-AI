@@ -1,0 +1,920 @@
+{
+  "metadata": {
+    "version": "1.1.0",
+    "description": "ThreatTrace AI CTI MITRE ATT&CK Mapping Evaluation Benchmark Dataset",
+    "created_at": "2026-10-04",
+    "total_reports": 20,
+    "evaluation_target": "scripts/cti/map_mitre_techniques.py",
+    "guidelines": "Ground truth annotations reflect genuine adversary behaviors supported by report text. Mention types are partitioned into 'explicit' (direct naming of tool/technique/ID) and 'behavioural' (technique described without canonical name). Ambiguous cases are marked with 'is_disputed': true."
+  },
+  "reports": [
+    {
+      "eval_id": "EVAL-001",
+      "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+      "source_organization": "CISA",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-347a",
+      "report_text": "CISA, FBI, and NSA observed Russian SVR cyber actors exploiting CVE-2023-42793 in JetBrains TeamCity servers to gain initial access. Following successful remote code execution on the build servers, the actors executed PowerShell commands to download secondary stages. To maintain persistence, the adversaries deployed a custom backdoor into the TeamCity plugins directory and created scheduled tasks configured to execute hourly. SVR operators subsequently used wmic to gather local network configuration details and active user accounts before initiating lateral movement via SMB.",
+      "annotations": [
+        {
+          "technique_id": "T1190",
+          "technique_name": "Exploit Public-Facing Application",
+          "evidence_span": "Russian SVR cyber actors exploiting CVE-2023-42793 in JetBrains TeamCity servers to gain initial access.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "evidence_span": "Following successful remote code execution on the build servers, the actors executed PowerShell commands to download secondary stages.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "evidence_span": "created scheduled tasks configured to execute hourly.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1047",
+          "technique_name": "Windows Management Instrumentation",
+          "evidence_span": "SVR operators subsequently used wmic to gather local network configuration details and active user accounts",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1087.001",
+          "technique_name": "Local Account Discovery",
+          "evidence_span": "used wmic to gather local network configuration details and active user accounts",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1021.002",
+          "technique_name": "SMB/Windows Admin Shares",
+          "evidence_span": "before initiating lateral movement via SMB.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "source_organization": "Mandiant",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc3886-espionage-hypervisors",
+      "report_text": "Mandiant tracked China-nexus cyber espionage threat group UNC3886 exploiting zero-day vulnerabilities in VMware ESXi hosts. The attacker deployed VIRTUALPITA backdoors by modifying installed VIB packages to achieve persistence across system reboots. To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure.",
+      "annotations": [
+        {
+          "technique_id": "T1190",
+          "technique_name": "Exploit Public-Facing Application",
+          "evidence_span": "UNC3886 exploiting zero-day vulnerabilities in VMware ESXi hosts.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1542.001",
+          "technique_name": "TFTP Boot / Pre-OS Components",
+          "evidence_span": "modifying installed VIB packages to achieve persistence across system reboots.",
+          "mention_type": "behavioural",
+          "is_disputed": true
+        },
+        {
+          "technique_id": "T1562.001",
+          "technique_name": "Disable or Modify Tools",
+          "evidence_span": "altered hypervisor logging daemon configurations to suppress audit logs.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1003.001",
+          "technique_name": "LSASS Memory",
+          "evidence_span": "UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-003",
+      "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+      "source_organization": "Palo Alto Networks Unit 42",
+      "source_url": "https://unit42.paloaltonetworks.com/blackcat-ransomware/",
+      "report_text": "Unit 42 analyzed multiple BlackCat (ALPHV) ransomware intrusions. Initial compromise occurred via spearphishing attachment containing obfuscated ISO files. Upon user execution, the payload executed Rundll32 to load a secondary Rust payload into memory. The malware enumerated network domain trust relationships, then performed credential access by dumping the SAM database and executing mimikatz to dump LSA secrets. Finally, the ransomware stopped backup services and utilized cipher.exe and vssadmin to delete shadow copies before encrypting disk volumes.",
+      "annotations": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "evidence_span": "Initial compromise occurred via spearphishing attachment containing obfuscated ISO files.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1218.011",
+          "technique_name": "Rundll32",
+          "evidence_span": "the payload executed Rundll32 to load a secondary Rust payload into memory.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1482",
+          "technique_name": "Domain Trust Discovery",
+          "evidence_span": "The malware enumerated network domain trust relationships",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1003.002",
+          "technique_name": "Security Account Manager",
+          "evidence_span": "dumping the SAM database",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1003.004",
+          "technique_name": "LSA Secrets",
+          "evidence_span": "executing mimikatz to dump LSA secrets.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery",
+          "evidence_span": "stopped backup services and utilized cipher.exe and vssadmin to delete shadow copies before encrypting disk volumes.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact",
+          "evidence_span": "before encrypting disk volumes.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-004",
+      "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+      "source_organization": "ESET",
+      "source_url": "https://www.welivesecurity.com/2022/06/16/gamaredon-new-tools-ukraine/",
+      "report_text": "ESET researchers uncovered renewed espionage campaigns by Gamaredon (Armageddon). The operators rely on spearphishing emails delivering malicious Word documents with VBA macros. The VBA script executes a VBScript payload that creates a registry Run key in HKCU for persistence. The script contacts attacker-controlled Telegram channels acting as dead drop resolvers to retrieve active C2 IP addresses. The backdoor regularly takes screen capture images and stages collected documents into password-protected RAR archives for exfiltration over HTTP.",
+      "annotations": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "evidence_span": "spearphishing emails delivering malicious Word documents with VBA macros.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.005",
+          "technique_name": "Visual Basic",
+          "evidence_span": "The VBA script executes a VBScript payload",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1547.001",
+          "technique_name": "Registry Run Keys / Startup Folder",
+          "evidence_span": "creates a registry Run key in HKCU for persistence.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1102.001",
+          "technique_name": "Dead Drop Resolver",
+          "evidence_span": "contacts attacker-controlled Telegram channels acting as dead drop resolvers to retrieve active C2 IP addresses.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1113",
+          "technique_name": "Screen Capture",
+          "evidence_span": "The backdoor regularly takes screen capture images",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1560.001",
+          "technique_name": "Archive via Utility",
+          "evidence_span": "stages collected documents into password-protected RAR archives for exfiltration over HTTP.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1071.001",
+          "technique_name": "Web Protocols",
+          "evidence_span": "for exfiltration over HTTP.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-005",
+      "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+      "source_organization": "CISA",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "report_text": "Volt Typhoon actors compromised critical infrastructure organizations by utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances. Once inside the perimeter, the threat actors maintained persistence through legitimate remote desktop access rather than deploying traditional malware. Operators executed ntdsutil to create copies of the Active Directory database. They executed living-off-the-land binaries including schtasks to establish scheduled tasks, and used certutil to encode staged staging files.",
+      "annotations": [
+        {
+          "technique_id": "T1078",
+          "technique_name": "Valid Accounts",
+          "evidence_span": "utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1110.003",
+          "technique_name": "Password Spraying",
+          "evidence_span": "obtained through password spraying and credential stuffing",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1021.001",
+          "technique_name": "Remote Desktop Protocol",
+          "evidence_span": "maintained persistence through legitimate remote desktop access rather than deploying traditional malware.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1003.003",
+          "technique_name": "NTDS",
+          "evidence_span": "Operators executed ntdsutil to create copies of the Active Directory database.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "evidence_span": "executed living-off-the-land binaries including schtasks to establish scheduled tasks",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1140",
+          "technique_name": "Deobfuscate/Decode Files or Information",
+          "evidence_span": "used certutil to encode staged staging files.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-006",
+      "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+      "source_organization": "Microsoft",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders/",
+      "report_text": "Microsoft incident responders detailed campaign activity by Russian threat group Midnight Blizzard. The actors targeted legacy non-production tenant environments using password spray attacks to compromise non-MFA enabled service accounts. After authenticating, the adversary created rogue OAuth applications and assigned high-privilege application permissions (such as Mail.ReadWrite) via Microsoft Graph API. The actors then conducted automated email search and exfiltration targeting corporate executive inboxes.",
+      "annotations": [
+        {
+          "technique_id": "T1110.003",
+          "technique_name": "Password Spraying",
+          "evidence_span": "using password spray attacks to compromise non-MFA enabled service accounts.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1078.004",
+          "technique_name": "Cloud Accounts",
+          "evidence_span": "compromise non-MFA enabled service accounts.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1134",
+          "technique_name": "Access Token Manipulation",
+          "evidence_span": "adversary created rogue OAuth applications and assigned high-privilege application permissions (such as Mail.ReadWrite)",
+          "mention_type": "behavioural",
+          "is_disputed": true
+        },
+        {
+          "technique_id": "T1114.002",
+          "technique_name": "Remote Email Collection",
+          "evidence_span": "conducted automated email search and exfiltration targeting corporate executive inboxes.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-007",
+      "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+      "source_organization": "Red Canary",
+      "source_url": "https://redcanary.com/threat-detection-report/threats/qbot/",
+      "report_text": "Red Canary detected widespread QakBot (QBot) activity initiating from reply-chain email hijacking. The user opened a password-protected zip file containing a malicious OneNote (.one) document. Upon interaction, embedded batch scripts executed PowerShell with hidden window flags. QakBot injected its DLL payload into explorer.exe via process injection. The malware subsequently initiated Kerberoasting requests to request TGS tickets for domain service accounts, followed by pass the hash techniques to propagate laterally across internal workstations.",
+      "annotations": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "evidence_span": "initiating from reply-chain email hijacking. The user opened a password-protected zip file containing a malicious OneNote (.one) document.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "evidence_span": "embedded batch scripts executed PowerShell with hidden window flags.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1055",
+          "technique_name": "Process Injection",
+          "evidence_span": "QakBot injected its DLL payload into explorer.exe via process injection.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1558.003",
+          "technique_name": "Kerberoasting",
+          "evidence_span": "initiated Kerberoasting requests to request TGS tickets for domain service accounts",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1550.002",
+          "technique_name": "Pass the Hash",
+          "evidence_span": "followed by pass the hash techniques to propagate laterally across internal workstations.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-008",
+      "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+      "source_organization": "SentinelOne SentinelLabs",
+      "source_url": "https://www.sentinelone.com/labs/scattered-spider-the-mod-squad-targets-idps/",
+      "report_text": "SentinelLabs investigated Scattered Spider threat operations targeting enterprise single-sign-on infrastructure. The group conducted voice phishing (vishing) calls to corporate IT helpdesk personnel, impersonating employees to request MFA token resets and device re-registration. After gaining initial portal access, the threat actors registered custom FIDO2 security keys to achieve persistent access. The actors leveraged cloud administrative privileges to disable security agents and modified conditional access policies across Okta and Azure Active Directory.",
+      "annotations": [
+        {
+          "technique_id": "T1566.004",
+          "technique_name": "Spearphishing Voice",
+          "evidence_span": "The group conducted voice phishing (vishing) calls to corporate IT helpdesk personnel, impersonating employees to request MFA token resets",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1078.004",
+          "technique_name": "Cloud Accounts",
+          "evidence_span": "After gaining initial portal access, the threat actors registered custom FIDO2 security keys to achieve persistent access.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1562.001",
+          "technique_name": "Disable or Modify Tools",
+          "evidence_span": "leveraged cloud administrative privileges to disable security agents",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1556",
+          "technique_name": "Modify Authentication Process",
+          "evidence_span": "modified conditional access policies across Okta and Azure Active Directory.",
+          "mention_type": "behavioural",
+          "is_disputed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-009",
+      "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+      "source_organization": "Symantec Threat Hunter Team",
+      "source_url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/cicada-apt10-japan-espionage",
+      "report_text": "Symantec Threat Hunter Team analyzed a prolonged cyber campaign by Cicada (APT10). The attackers exploited a vulnerability in VLC Media Player to execute custom backdoor loader DLLs via DLL side-loading. For credential access, Cicada deployed Mimikatz and executed ASREPRoasting attacks against directory accounts without pre-authentication required. Cicada established persistence by installing a malicious service and used mshta to execute obfuscated JavaScript backdoors for command and control.",
+      "annotations": [
+        {
+          "technique_id": "T1574.002",
+          "technique_name": "DLL Side-Loading",
+          "evidence_span": "execute custom backdoor loader DLLs via DLL side-loading.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1558.004",
+          "technique_name": "AS-REP Roasting",
+          "evidence_span": "deployed Mimikatz and executed ASREPRoasting attacks against directory accounts",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1543.003",
+          "technique_name": "Windows Service",
+          "evidence_span": "established persistence by installing a malicious service",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1218.005",
+          "technique_name": "Mshta",
+          "evidence_span": "used mshta to execute obfuscated JavaScript backdoors for command and control.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-010",
+      "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+      "source_organization": "The DFIR Report",
+      "source_url": "https://thedfirreport.com/2022/04/25/quantum-ransomware/",
+      "report_text": "The DFIR Report documented an end-to-end intrusion escalating from Bumblebee malware to Quantum ransomware. The attack began when a victim downloaded an ISO file from a malicious search ad. The ISO loaded Bumblebee, which executed cmd.exe and powershell to spawn discovery commands including systeminfo and nltest. The operators deployed Cobalt Strike beacons and used WMI to execute payloads on domain controllers. Attackers extracted credentials using cached domain credentials and dumped LSASS memory before deploying ransomware across the enterprise via PsExec.",
+      "annotations": [
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "evidence_span": "executed cmd.exe and powershell to spawn discovery commands",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1047",
+          "technique_name": "Windows Management Instrumentation",
+          "evidence_span": "used WMI to execute payloads on domain controllers.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1003.005",
+          "technique_name": "Cached Domain Credentials",
+          "evidence_span": "Attackers extracted credentials using cached domain credentials",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1003.001",
+          "technique_name": "LSASS Memory",
+          "evidence_span": "dumped LSASS memory before deploying ransomware across the enterprise",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1570",
+          "technique_name": "Lateral Tool Transfer",
+          "evidence_span": "deploying ransomware across the enterprise via PsExec.",
+          "mention_type": "behavioural",
+          "is_disputed": true
+        },
+        {
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact",
+          "evidence_span": "before deploying ransomware across the enterprise via PsExec.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "source_organization": "CISA",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-040a",
+      "report_text": "MuddyWater (MERCURY) operatives leveraged spearphishing emails with malicious PDF attachments containing hyperlinked lure documents. Once executed, the malicious macro initiates PowerShell scripts that download remote access tools such as ScreenConnect and RemoteUtilities. The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys. For command and control, the backdoor exchanged encrypted beacon payloads over DNS queries.",
+      "annotations": [
+        {
+          "technique_id": "T1566.002",
+          "technique_name": "Spearphishing Link",
+          "evidence_span": "spearphishing emails with malicious PDF attachments containing hyperlinked lure documents.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "evidence_span": "initiates PowerShell scripts that download remote access tools",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1219",
+          "technique_name": "Remote Access Software",
+          "evidence_span": "download remote access tools such as ScreenConnect and RemoteUtilities.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1218.010",
+          "technique_name": "Regsvr32",
+          "evidence_span": "The threat actors used regsvr32 to execute DLL payloads",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1547.001",
+          "technique_name": "Registry Run Keys / Startup Folder",
+          "evidence_span": "added entries to the Windows registry startup keys.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1071.004",
+          "technique_name": "DNS",
+          "evidence_span": "exchanged encrypted beacon payloads over DNS queries.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-012",
+      "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+      "source_organization": "Mandiant",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/apt42-iran-espionage",
+      "report_text": "Mandiant tracked Iranian state-sponsored group APT42 targeting journalists and Middle East policy analysts. The group conducted elaborate social engineering campaigns over WhatsApp and Telegram to build rapport before sharing fake meeting invitations containing credential phishing links. The phishing infrastructure redirected victims to reverse-proxy login portals that intercepted MFA session cookies in real time. APT42 subsequently logged into victim webmail accounts and exported full mailbox archives to external cloud storage.",
+      "annotations": [
+        {
+          "technique_id": "T1566.002",
+          "technique_name": "Spearphishing Link",
+          "evidence_span": "sharing fake meeting invitations containing credential phishing links.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1539",
+          "technique_name": "Steal Web Session Cookie",
+          "evidence_span": "redirected victims to reverse-proxy login portals that intercepted MFA session cookies in real time.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1078",
+          "technique_name": "Valid Accounts",
+          "evidence_span": "APT42 subsequently logged into victim webmail accounts",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1114.002",
+          "technique_name": "Remote Email Collection",
+          "evidence_span": "exported full mailbox archives to external cloud storage.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1567.002",
+          "technique_name": "Exfiltration to Cloud Storage",
+          "evidence_span": "exported full mailbox archives to external cloud storage.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-013",
+      "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+      "source_organization": "Trend Micro",
+      "source_url": "https://www.trendmicro.com/en_us/research/22/a/earth-lusca-campaign.html",
+      "report_text": "Trend Micro analyzed cyber espionage operations conducted by Earth Lusca. The threat actor compromised target perimeter gateways through known vulnerability exploits. The operators deployed the Dora backdoor and utilized bitsadmin to download additional reconnaissance scripts. For privilege escalation and defense evasion, the threat actor used cmstp to bypass AppLocker rules and install root certificates into the trusted store. The backdoor communicated over HTTPS with TLS certificate validation disabled.",
+      "annotations": [
+        {
+          "technique_id": "T1190",
+          "technique_name": "Exploit Public-Facing Application",
+          "evidence_span": "compromised target perimeter gateways through known vulnerability exploits.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1197",
+          "technique_name": "BITS Jobs",
+          "evidence_span": "utilized bitsadmin to download additional reconnaissance scripts.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1218.003",
+          "technique_name": "CMSTP",
+          "evidence_span": "used cmstp to bypass AppLocker rules",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1553.004",
+          "technique_name": "Install Root Certificate",
+          "evidence_span": "install root certificates into the trusted store.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1071.001",
+          "technique_name": "Web Protocols",
+          "evidence_span": "communicated over HTTPS with TLS certificate validation disabled.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-014",
+      "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+      "source_organization": "Palo Alto Networks Unit 42",
+      "source_url": "https://unit42.paloaltonetworks.com/clop-ransomware-moveit-transfer/",
+      "report_text": "Unit 42 researchers observed the CL0P (FIN11) threat group executing automated mass-exploitation attacks against file transfer applications. The threat actor injected SQL commands into public web endpoints to achieve unauthenticated remote code execution. CL0P dropped a specialized web shell named LEMURLOOT that received commands via HTTP POST headers. The web shell extracted database connection strings, enumerated available stored files, and exfiltrated terabytes of sensitive enterprise records before issuing extortion demands.",
+      "annotations": [
+        {
+          "technique_id": "T1190",
+          "technique_name": "Exploit Public-Facing Application",
+          "evidence_span": "injected SQL commands into public web endpoints to achieve unauthenticated remote code execution.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1505.003",
+          "technique_name": "Web Shell",
+          "evidence_span": "CL0P dropped a specialized web shell named LEMURLOOT that received commands via HTTP POST headers.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1005",
+          "technique_name": "Data from Local System",
+          "evidence_span": "extracted database connection strings, enumerated available stored files",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1041",
+          "technique_name": "Exfiltration Over C2 Channel",
+          "evidence_span": "and exfiltrated terabytes of sensitive enterprise records before issuing extortion demands.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1657",
+          "technique_name": "Financial Theft",
+          "evidence_span": "before issuing extortion demands.",
+          "mention_type": "behavioural",
+          "is_disputed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-015",
+      "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+      "source_organization": "ESET",
+      "source_url": "https://www.welivesecurity.com/2023/10/12/oilrig-diplomatic-missions-middle-east/",
+      "report_text": "ESET tracked Iranian espionage actor OilRig (APT34) targeting diplomatic entities in the Middle East. The adversary utilized compromised legitimate internal exchange server accounts to distribute internal spearphishing emails containing malicious macros. Once executed, the macro executed installutil to bypass binary execution restrictions and install a backdoor. The backdoor used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings to authoritative nameservers.",
+      "annotations": [
+        {
+          "technique_id": "T1534",
+          "technique_name": "Internal Spearphishing",
+          "evidence_span": "compromised legitimate internal exchange server accounts to distribute internal spearphishing emails",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1218.004",
+          "technique_name": "InstallUtil",
+          "evidence_span": "the macro executed installutil to bypass binary execution restrictions and install a backdoor.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1071.004",
+          "technique_name": "DNS",
+          "evidence_span": "used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1083",
+          "technique_name": "File and Directory Discovery",
+          "evidence_span": "exfiltrate stolen internal directory listings to authoritative nameservers.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-016",
+      "report_title": "ESET Research & CERT-UA: Sandworm Industroyer2 and CaddyWiper Cyber Attack on Ukrainian Energy Grid",
+      "source_organization": "ESET / CERT-UA",
+      "source_url": "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/",
+      "report_text": "Sandworm (Russian GRU Unit 74455) attempted to disrupt electrical substations in Ukraine using Industroyer2 ICS malware. The attackers gained network perimeter access by exploiting vulnerabilities in edge routing devices. Once inside, the operators executed cmd.exe scripts and PowerShell commands to deploy CaddyWiper, which overwrote master boot records and deleted user directory storage to inhibit incident response recovery. The actors configured scheduled tasks to launch the industrial wiper simultaneously across multiple control centers.",
+      "annotations": [
+        {
+          "technique_id": "T1190",
+          "technique_name": "Exploit Public-Facing Application",
+          "evidence_span": "gained network perimeter access by exploiting vulnerabilities in edge routing devices.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.003",
+          "technique_name": "Windows Command Shell",
+          "evidence_span": "executed cmd.exe scripts and PowerShell commands",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "evidence_span": "and PowerShell commands to deploy CaddyWiper",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1485",
+          "technique_name": "Data Destruction",
+          "evidence_span": "overwrote master boot records and deleted user directory storage to inhibit incident response recovery.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "evidence_span": "configured scheduled tasks to launch the industrial wiper simultaneously",
+          "mention_type": "explicit",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-017",
+      "report_title": "Mandiant: 3CX Software Supply Chain Compromise (TraderTraitor / Lazarus Group)",
+      "source_organization": "Mandiant",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise",
+      "report_text": "Mandiant investigated a cascading software supply chain attack attributed to DPRK actor Lazarus Group. The adversaries breached 3CX software build environments and modified electron application installer binaries. The malicious installer dropped DLL components that performed DLL side-loading alongside ffmpeg.dll. Once active in memory, the payload performed process injection into system processes and initiated beaconing over HTTPS to download encrypted secondary stages.",
+      "annotations": [
+        {
+          "technique_id": "T1195.002",
+          "technique_name": "Compromise Software Supply Chain",
+          "evidence_span": "breached 3CX software build environments and modified electron application installer binaries.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1574.002",
+          "technique_name": "DLL Side-Loading",
+          "evidence_span": "dropped DLL components that performed DLL side-loading alongside ffmpeg.dll.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1055",
+          "technique_name": "Process Injection",
+          "evidence_span": "payload performed process injection into system processes",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1071.001",
+          "technique_name": "Web Protocols",
+          "evidence_span": "initiated beaconing over HTTPS to download encrypted secondary stages.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-018",
+      "report_title": "CISA AA23-320A: Scattered Spider (UNC3944) Phishing and Identity Provider Takeover",
+      "source_organization": "CISA / FBI",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+      "report_text": "CISA and FBI analyzed intrusions by Scattered Spider threat actors targeting hospitality and technology organizations. The group utilized SMS phishing (smishing) links directing employees to reverse-proxy credential phishing pages. The attackers intercepted session cookies in real time to bypass MFA authentication. After authenticating, the actors accessed cloud accounts in Azure and AWS, searched email mailboxes via API, and registered unauthorized MFA devices.",
+      "annotations": [
+        {
+          "technique_id": "T1566.002",
+          "technique_name": "Spearphishing Link",
+          "evidence_span": "utilized SMS phishing (smishing) links directing employees to reverse-proxy credential phishing pages.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1539",
+          "technique_name": "Steal Web Session Cookie",
+          "evidence_span": "intercepted session cookies in real time to bypass MFA authentication.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1078.004",
+          "technique_name": "Cloud Accounts",
+          "evidence_span": "accessed cloud accounts in Azure and AWS",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1114.002",
+          "technique_name": "Remote Email Collection",
+          "evidence_span": "searched email mailboxes via API",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1556",
+          "technique_name": "Modify Authentication Process",
+          "evidence_span": "registered unauthorized MFA devices.",
+          "mention_type": "behavioural",
+          "is_disputed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-019",
+      "report_title": "CERT-UA: APT28 Campaign Delivering SDelete and MicroBackdoors",
+      "source_organization": "CERT-UA",
+      "source_url": "https://cert.gov.ua/article/40127",
+      "report_text": "CERT-UA recorded cyberattacks by Russian military intelligence APT28 targeting central executive bodies. The operators sent spearphishing emails with malicious zip attachments containing PowerShell downloader scripts. The script queried systeminfo to perform system information discovery, added registry Run keys for persistence, and downloaded legitimate Microsoft Sysinternals SDelete to permanently destroy event logs and forensic traces.",
+      "annotations": [
+        {
+          "technique_id": "T1566.001",
+          "technique_name": "Spearphishing Attachment",
+          "evidence_span": "spearphishing emails with malicious zip attachments containing PowerShell downloader scripts.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "evidence_span": "containing PowerShell downloader scripts.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1082",
+          "technique_name": "System Information Discovery",
+          "evidence_span": "queried systeminfo to perform system information discovery",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1547.001",
+          "technique_name": "Registry Run Keys / Startup Folder",
+          "evidence_span": "added registry Run keys for persistence",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1070.004",
+          "technique_name": "File Deletion",
+          "evidence_span": "downloaded legitimate Microsoft Sysinternals SDelete to permanently destroy event logs and forensic traces.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    },
+    {
+      "eval_id": "EVAL-020",
+      "report_title": "CISA AA23-165A: Understanding LockBit 3.0 Ransomware Tradecraft",
+      "source_organization": "CISA / FBI / MS-ISAC",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+      "report_text": "LockBit 3.0 ransomware affiliates gained initial access via compromised valid administrator accounts. The adversaries established lateral movement across domain controllers using SMB and Windows admin shares. The operators executed wmic and schtasks to orchestrate mass deployment across endpoints, disabled antivirus protection through service modification, and utilized vssadmin to delete shadow copies before encrypting file shares.",
+      "annotations": [
+        {
+          "technique_id": "T1078",
+          "technique_name": "Valid Accounts",
+          "evidence_span": "gained initial access via compromised valid administrator accounts.",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1021.002",
+          "technique_name": "SMB/Windows Admin Shares",
+          "evidence_span": "established lateral movement across domain controllers using SMB and Windows admin shares.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1047",
+          "technique_name": "Windows Management Instrumentation",
+          "evidence_span": "operators executed wmic and schtasks to orchestrate mass deployment",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "evidence_span": "and schtasks to orchestrate mass deployment across endpoints",
+          "mention_type": "explicit",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1562.001",
+          "technique_name": "Disable or Modify Tools",
+          "evidence_span": "disabled antivirus protection through service modification",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery",
+          "evidence_span": "utilized vssadmin to delete shadow copies before encrypting file shares.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        },
+        {
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact",
+          "evidence_span": "before encrypting file shares.",
+          "mention_type": "behavioural",
+          "is_disputed": false
+        }
+      ]
+    }
+  ]
+}

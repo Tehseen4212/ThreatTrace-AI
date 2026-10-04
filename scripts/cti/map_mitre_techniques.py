@@ -253,13 +253,17 @@ def deduplicate_parent_subtechniques(mapped: list[dict[str, Any]]) -> list[dict[
 def map_techniques_in_text(
     text: str | None,
     id_to_name: dict[str, str],
-    name_to_id: dict[str, str]
+    name_to_id: dict[str, str],
+    use_semantic: bool = False,
+    semantic_threshold: float = 0.62
 ) -> list[dict[str, Any]]:
     """
-    Detect and map MITRE ATT&CK techniques in report text.
-    Primary: Explicit ATT&CK IDs (e.g. T1059, T1059.001) verified against techniques.csv.
-    Secondary: Distinctive technique names and aliases with adversary context scoring.
-    Returns deduplicated list of schema-compliant technique objects.
+    Detect and map MITRE ATT&CK techniques in report text using additive hybrid pipeline:
+    1. Primary: Explicit ATT&CK IDs (e.g. T1059, T1059.001) verified against techniques.csv.
+    2. Secondary: Distinctive technique names and aliases with adversary context scoring.
+    3. Tertiary (Additive Semantic Layer): Dense sentence-transformer embeddings (all-mpnet-base-v2)
+       to identify behaviourally described techniques without exact keyword matches.
+    Returns deduplicated list of schema-compliant technique objects with provenance metadata.
     """
     if not text or not text.strip():
         return []
@@ -318,18 +322,37 @@ def map_techniques_in_text(
         {
             "technique_id": v["technique_id"],
             "technique_name": v["technique_name"],
-            "evidence": v["evidence"]
+            "evidence": v["evidence"],
+            "confidence": 0.95,
+            "match_source": "keyword_match",
+            "reason": "Exact keyword/alias match"
         }
         for v in mapped.values()
     ]
 
-    return deduplicate_parent_subtechniques(clean_mapped)
+    if not use_semantic:
+        return deduplicate_parent_subtechniques(clean_mapped)
+
+    try:
+        from scripts.cti.semantic_technique_matcher import (
+            get_semantic_matcher,
+            merge_technique_mappings
+        )
+        matcher = get_semantic_matcher(threshold=semantic_threshold)
+        sem_matches = matcher.match_techniques(text, threshold=semantic_threshold)
+        merged = merge_technique_mappings(clean_mapped, sem_matches)
+        return deduplicate_parent_subtechniques(merged)
+    except Exception as e:
+        print(f"[Warning] Semantic matcher fallback: {e}", file=sys.stderr)
+        return deduplicate_parent_subtechniques(clean_mapped)
 
 
 def map_report_techniques(
     report: dict[str, Any],
     id_to_name: dict[str, str],
-    name_to_id: dict[str, str]
+    name_to_id: dict[str, str],
+    use_semantic: bool = True,
+    semantic_threshold: float = 0.62
 ) -> dict[str, Any]:
     """
     Map techniques for a single normalized report, preserving all existing metadata.
@@ -339,7 +362,13 @@ def map_report_techniques(
 
     report_text = report.get("report_text")
     if report_text:
-        attack_techniques = map_techniques_in_text(report_text, id_to_name, name_to_id)
+        attack_techniques = map_techniques_in_text(
+            report_text,
+            id_to_name,
+            name_to_id,
+            use_semantic=use_semantic,
+            semantic_threshold=semantic_threshold
+        )
     else:
         attack_techniques = []
 
@@ -360,37 +389,56 @@ def map_all_reports(
     reports: list[dict[str, Any]],
     id_to_name: dict[str, str],
     name_to_id: dict[str, str],
-    schema: dict[str, Any]
+    schema: dict[str, Any],
+    use_semantic: bool = True,
+    semantic_threshold: float = 0.62
 ) -> list[dict[str, Any]]:
     """Map MITRE ATT&CK techniques across all normalized reports and validate against schema."""
     mapped_reports = []
     for report in reports:
-        mapped = map_report_techniques(report, id_to_name, name_to_id)
+        mapped = map_report_techniques(
+            report,
+            id_to_name,
+            name_to_id,
+            use_semantic=use_semantic,
+            semantic_threshold=semantic_threshold
+        )
         validate_mapped_record(mapped, schema)
         mapped_reports.append(mapped)
     return mapped_reports
 
 
-def main():
+def main(
+    input_reports_file: Path | str | None = None,
+    output_file: Path | str | None = None,
+    techniques_file: Path | str | None = None,
+    schema_file: Path | str | None = None
+):
+    in_reports = Path(input_reports_file) if input_reports_file else INPUT_REPORTS_FILE
+    out_file = Path(output_file) if output_file else OUTPUT_FILE
+    tech_file = Path(techniques_file) if techniques_file else TECHNIQUES_CSV_FILE
+    sch_file = Path(schema_file) if schema_file else SCHEMA_FILE
+    out_dir = out_file.parent
+
     print("Starting MITRE ATT&CK Technique Mapping pipeline...")
 
     # 1. Load canonical schema
-    schema = load_json_schema(SCHEMA_FILE)
+    schema = load_json_schema(sch_file)
 
     # 2. Load MITRE ATT&CK techniques catalog
-    id_to_name, name_to_id = load_mitre_techniques(TECHNIQUES_CSV_FILE)
+    id_to_name, name_to_id = load_mitre_techniques(tech_file)
     print(f"Loaded {len(id_to_name)} active MITRE ATT&CK techniques from catalog.")
 
     # 3. Load normalized CTI reports
-    reports = load_normalized_reports(INPUT_REPORTS_FILE)
+    reports = load_normalized_reports(in_reports)
     print(f"Loaded {len(reports)} normalized reports for mapping.")
 
     # 4. Map techniques across all reports
     mapped_reports = map_all_reports(reports, id_to_name, name_to_id, schema)
 
     # 5. Save output file
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    with OUTPUT_FILE.open("w", encoding="utf-8") as f:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with out_file.open("w", encoding="utf-8") as f:
         json.dump(mapped_reports, f, indent=2, ensure_ascii=False)
 
     # 6. Summary reporting
@@ -405,7 +453,8 @@ def main():
     print(f"  - Reports without techniques: {reports_without_techniques}")
     print(f"  - Total technique instances identified: {total_mapped_techniques}")
     print(f"All {len(mapped_reports)} records successfully validated against canonical JSON schema.")
-    print(f"Output File: {OUTPUT_FILE}")
+    print(f"Output File: {out_file}")
+    return mapped_reports
 
 
 if __name__ == "__main__":

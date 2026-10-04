@@ -120,12 +120,46 @@
           "technique_name": {
             "type": "string"
           },
+          "tactic": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Primary MITRE ATT&CK tactic category."
+          },
           "evidence": {
             "type": [
               "string",
               "null"
             ],
             "description": "Short supporting text or normalized evidence for the technique mapping."
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Confidence score for technique extraction (0.0 to 1.0)."
+          },
+          "match_source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "keyword_match",
+              "semantic_match",
+              "both",
+              null
+            ],
+            "description": "Provenance layer that identified the technique."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Explanation of the match decision or semantic similarity score."
           }
         }
       }
@@ -152,6 +186,108 @@
         "null"
       ],
       "description": "Additional notes about provenance, limitations, or processing."
+    },
+    "attribution": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Probabilistic threat actor attribution analysis based on rarity-weighted TF-IDF technique fingerprinting."
+    },
+    "correlation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Cross-report campaign correlation and shared tradecraft analysis."
+    },
+    "attack_path": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Reconstructed attack execution timeline and causal DAG."
+    },
+    "predicted_next_steps": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Predicted next likely attack techniques based on transition models."
+    },
+    "risk_assessment": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Decoupled objective vulnerability risk scoring based on CISA KEV and EPSS."
+    },
+    "novel_behaviours": {
+      "type": "array",
+      "description": "Detected unmapped or potentially novel attacker tradecraft with multi-entity similarity retrieval.",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "status",
+          "observed_behaviour",
+          "novelty_score",
+          "evidence_confidence"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "observed_behaviour": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_report": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "novelty_score": {
+            "type": "number"
+          },
+          "evidence_confidence": {
+            "type": "number"
+          },
+          "best_mitre_match": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "similar_intelligence": {
+            "type": "array"
+          },
+          "analyst_status": {
+            "type": "string"
+          },
+          "analyst_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

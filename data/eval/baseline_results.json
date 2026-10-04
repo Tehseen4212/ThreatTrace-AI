@@ -1,0 +1,2097 @@
+{
+  "chosen_threshold": 0.62,
+  "baseline_regex_only": {
+    "config": {
+      "use_semantic": false,
+      "semantic_threshold": null
+    },
+    "metrics": {
+      "true_positives": 20,
+      "false_positives": 4,
+      "false_negatives": 53,
+      "precision": 0.8333,
+      "recall": 0.274,
+      "f1_score": 0.4124,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.0682,
+      "explicit_tp": 17,
+      "explicit_total": 29,
+      "behavioural_tp": 3,
+      "behavioural_total": 44
+    },
+    "false_positives": [
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1204",
+        "technique_name": "User Execution",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "Upon user execution, the payload executed Rundll32 to load a secondary Rust payload into memory."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1110.004",
+        "technique_name": "Credential Stuffing",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "Volt Typhoon actors compromised critical infrastructure organizations by utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances."
+      },
+      {
+        "eval_id": "EVAL-007",
+        "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+        "technique_id": "T1564.003",
+        "technique_name": "Hidden Window",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "Upon interaction, embedded batch scripts executed PowerShell with hidden window flags."
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1556.009",
+        "technique_name": "Conditional Access Policies",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "The actors leveraged cloud administrative privileges to disable security agents and modified conditional access policies across Okta and Azure Active Directory."
+      }
+    ],
+    "false_negatives": [
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "Russian SVR cyber actors exploiting CVE-2023-42793 in JetBrains TeamCity servers to gain initial access."
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1053.005",
+        "technique_name": "Scheduled Task",
+        "mention_type": "explicit",
+        "evidence_span": "created scheduled tasks configured to execute hourly."
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1047",
+        "technique_name": "Windows Management Instrumentation",
+        "mention_type": "explicit",
+        "evidence_span": "SVR operators subsequently used wmic to gather local network configuration details and active user accounts"
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1087.001",
+        "technique_name": "Local Account Discovery",
+        "mention_type": "behavioural",
+        "evidence_span": "used wmic to gather local network configuration details and active user accounts"
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1021.002",
+        "technique_name": "SMB/Windows Admin Shares",
+        "mention_type": "behavioural",
+        "evidence_span": "before initiating lateral movement via SMB."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "UNC3886 exploiting zero-day vulnerabilities in VMware ESXi hosts."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1562.001",
+        "technique_name": "Disable or Modify Tools",
+        "mention_type": "behavioural",
+        "evidence_span": "altered hypervisor logging daemon configurations to suppress audit logs."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1003.001",
+        "technique_name": "LSASS Memory",
+        "mention_type": "behavioural",
+        "evidence_span": "UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions"
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1482",
+        "technique_name": "Domain Trust Discovery",
+        "mention_type": "behavioural",
+        "evidence_span": "The malware enumerated network domain trust relationships"
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1003.002",
+        "technique_name": "Security Account Manager",
+        "mention_type": "behavioural",
+        "evidence_span": "dumping the SAM database"
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1490",
+        "technique_name": "Inhibit System Recovery",
+        "mention_type": "behavioural",
+        "evidence_span": "stopped backup services and utilized cipher.exe and vssadmin to delete shadow copies before encrypting disk volumes."
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1486",
+        "technique_name": "Data Encrypted for Impact",
+        "mention_type": "behavioural",
+        "evidence_span": "before encrypting disk volumes."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1566.001",
+        "technique_name": "Spearphishing Attachment",
+        "mention_type": "explicit",
+        "evidence_span": "spearphishing emails delivering malicious Word documents with VBA macros."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1059.005",
+        "technique_name": "Visual Basic",
+        "mention_type": "behavioural",
+        "evidence_span": "The VBA script executes a VBScript payload"
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1547.001",
+        "technique_name": "Registry Run Keys / Startup Folder",
+        "mention_type": "behavioural",
+        "evidence_span": "creates a registry Run key in HKCU for persistence."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1102.001",
+        "technique_name": "Dead Drop Resolver",
+        "mention_type": "explicit",
+        "evidence_span": "contacts attacker-controlled Telegram channels acting as dead drop resolvers to retrieve active C2 IP addresses."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1113",
+        "technique_name": "Screen Capture",
+        "mention_type": "explicit",
+        "evidence_span": "The backdoor regularly takes screen capture images"
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1560.001",
+        "technique_name": "Archive via Utility",
+        "mention_type": "behavioural",
+        "evidence_span": "stages collected documents into password-protected RAR archives for exfiltration over HTTP."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1071.001",
+        "technique_name": "Web Protocols",
+        "mention_type": "behavioural",
+        "evidence_span": "for exfiltration over HTTP."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts",
+        "mention_type": "explicit",
+        "evidence_span": "utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1003.003",
+        "technique_name": "NTDS",
+        "mention_type": "behavioural",
+        "evidence_span": "Operators executed ntdsutil to create copies of the Active Directory database."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1053.005",
+        "technique_name": "Scheduled Task",
+        "mention_type": "explicit",
+        "evidence_span": "executed living-off-the-land binaries including schtasks to establish scheduled tasks"
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1140",
+        "technique_name": "Deobfuscate/Decode Files or Information",
+        "mention_type": "explicit",
+        "evidence_span": "used certutil to encode staged staging files."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1110.003",
+        "technique_name": "Password Spraying",
+        "mention_type": "behavioural",
+        "evidence_span": "using password spray attacks to compromise non-MFA enabled service accounts."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1078.004",
+        "technique_name": "Cloud Accounts",
+        "mention_type": "behavioural",
+        "evidence_span": "compromise non-MFA enabled service accounts."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1114.002",
+        "technique_name": "Remote Email Collection",
+        "mention_type": "behavioural",
+        "evidence_span": "conducted automated email search and exfiltration targeting corporate executive inboxes."
+      },
+      {
+        "eval_id": "EVAL-007",
+        "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+        "technique_id": "T1566.001",
+        "technique_name": "Spearphishing Attachment",
+        "mention_type": "behavioural",
+        "evidence_span": "initiating from reply-chain email hijacking. The user opened a password-protected zip file containing a malicious OneNote (.one) document."
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1566.004",
+        "technique_name": "Spearphishing Voice",
+        "mention_type": "behavioural",
+        "evidence_span": "The group conducted voice phishing (vishing) calls to corporate IT helpdesk personnel, impersonating employees to request MFA token resets"
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1078.004",
+        "technique_name": "Cloud Accounts",
+        "mention_type": "behavioural",
+        "evidence_span": "After gaining initial portal access, the threat actors registered custom FIDO2 security keys to achieve persistent access."
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1562.001",
+        "technique_name": "Disable or Modify Tools",
+        "mention_type": "behavioural",
+        "evidence_span": "leveraged cloud administrative privileges to disable security agents"
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1574.002",
+        "technique_name": "DLL Side-Loading",
+        "mention_type": "explicit",
+        "evidence_span": "execute custom backdoor loader DLLs via DLL side-loading."
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1558.004",
+        "technique_name": "AS-REP Roasting",
+        "mention_type": "explicit",
+        "evidence_span": "deployed Mimikatz and executed ASREPRoasting attacks against directory accounts"
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1543.003",
+        "technique_name": "Windows Service",
+        "mention_type": "behavioural",
+        "evidence_span": "established persistence by installing a malicious service"
+      },
+      {
+        "eval_id": "EVAL-010",
+        "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+        "technique_id": "T1047",
+        "technique_name": "Windows Management Instrumentation",
+        "mention_type": "explicit",
+        "evidence_span": "used WMI to execute payloads on domain controllers."
+      },
+      {
+        "eval_id": "EVAL-010",
+        "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+        "technique_id": "T1486",
+        "technique_name": "Data Encrypted for Impact",
+        "mention_type": "behavioural",
+        "evidence_span": "before deploying ransomware across the enterprise via PsExec."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1566.002",
+        "technique_name": "Spearphishing Link",
+        "mention_type": "behavioural",
+        "evidence_span": "spearphishing emails with malicious PDF attachments containing hyperlinked lure documents."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1219",
+        "technique_name": "Remote Access Software",
+        "mention_type": "behavioural",
+        "evidence_span": "download remote access tools such as ScreenConnect and RemoteUtilities."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1547.001",
+        "technique_name": "Registry Run Keys / Startup Folder",
+        "mention_type": "behavioural",
+        "evidence_span": "added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1071.004",
+        "technique_name": "DNS",
+        "mention_type": "behavioural",
+        "evidence_span": "exchanged encrypted beacon payloads over DNS queries."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1566.002",
+        "technique_name": "Spearphishing Link",
+        "mention_type": "behavioural",
+        "evidence_span": "sharing fake meeting invitations containing credential phishing links."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1539",
+        "technique_name": "Steal Web Session Cookie",
+        "mention_type": "behavioural",
+        "evidence_span": "redirected victims to reverse-proxy login portals that intercepted MFA session cookies in real time."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts",
+        "mention_type": "behavioural",
+        "evidence_span": "APT42 subsequently logged into victim webmail accounts"
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1114.002",
+        "technique_name": "Remote Email Collection",
+        "mention_type": "behavioural",
+        "evidence_span": "exported full mailbox archives to external cloud storage."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1567.002",
+        "technique_name": "Exfiltration to Cloud Storage",
+        "mention_type": "behavioural",
+        "evidence_span": "exported full mailbox archives to external cloud storage."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "compromised target perimeter gateways through known vulnerability exploits."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1197",
+        "technique_name": "BITS Jobs",
+        "mention_type": "explicit",
+        "evidence_span": "utilized bitsadmin to download additional reconnaissance scripts."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1553.004",
+        "technique_name": "Install Root Certificate",
+        "mention_type": "behavioural",
+        "evidence_span": "install root certificates into the trusted store."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1071.001",
+        "technique_name": "Web Protocols",
+        "mention_type": "behavioural",
+        "evidence_span": "communicated over HTTPS with TLS certificate validation disabled."
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "injected SQL commands into public web endpoints to achieve unauthenticated remote code execution."
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "technique_id": "T1005",
+        "technique_name": "Data from Local System",
+        "mention_type": "behavioural",
+        "evidence_span": "extracted database connection strings, enumerated available stored files"
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "technique_id": "T1041",
+        "technique_name": "Exfiltration Over C2 Channel",
+        "mention_type": "behavioural",
+        "evidence_span": "and exfiltrated terabytes of sensitive enterprise records before issuing extortion demands."
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "technique_id": "T1071.004",
+        "technique_name": "DNS",
+        "mention_type": "behavioural",
+        "evidence_span": "used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings"
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "technique_id": "T1083",
+        "technique_name": "File and Directory Discovery",
+        "mention_type": "behavioural",
+        "evidence_span": "exfiltrate stolen internal directory listings to authoritative nameservers."
+      }
+    ],
+    "per_report_breakdown": [
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857,
+        "ground_truth_count": 6,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 3,
+        "predicted_count": 0
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "tp": 3,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.75,
+        "recall": 0.4286,
+        "f1": 0.5455,
+        "ground_truth_count": 7,
+        "predicted_count": 4
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 7,
+        "predicted_count": 0
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.6667,
+        "recall": 0.3333,
+        "f1": 0.4444,
+        "ground_truth_count": 6,
+        "predicted_count": 3
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 3,
+        "predicted_count": 0
+      },
+      {
+        "eval_id": "EVAL-007",
+        "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "ground_truth_count": 5,
+        "predicted_count": 5
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 3,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ground_truth_count": 4,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-010",
+        "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "ground_truth_count": 5,
+        "predicted_count": 3
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "tp": 2,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "ground_truth_count": 6,
+        "predicted_count": 2
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 5,
+        "predicted_count": 0
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "tp": 1,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "ground_truth_count": 5,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ground_truth_count": 4,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "ground_truth_count": 4,
+        "predicted_count": 2
+      }
+    ]
+  },
+  "phase2_merged_pipeline": {
+    "config": {
+      "use_semantic": true,
+      "semantic_threshold": 0.62
+    },
+    "metrics": {
+      "true_positives": 24,
+      "false_positives": 26,
+      "false_negatives": 49,
+      "precision": 0.48,
+      "recall": 0.3288,
+      "f1_score": 0.3902,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.1591,
+      "explicit_tp": 17,
+      "explicit_total": 29,
+      "behavioural_tp": 7,
+      "behavioural_total": 44
+    },
+    "false_positives": [
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1059.012",
+        "technique_name": "Hypervisor CLI",
+        "match_source": "semantic_match",
+        "confidence": 0.6362,
+        "reason": "Semantic similarity to technique description (score: 0.64)",
+        "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1564.006",
+        "technique_name": "Run Virtual Instance",
+        "match_source": "semantic_match",
+        "confidence": 0.6224,
+        "reason": "Semantic similarity to technique description (score: 0.62)",
+        "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1654",
+        "technique_name": "Log Enumeration",
+        "match_source": "semantic_match",
+        "confidence": 0.6441,
+        "reason": "Semantic similarity to technique description (score: 0.64)",
+        "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1673",
+        "technique_name": "Virtual Machine Discovery",
+        "match_source": "semantic_match",
+        "confidence": 0.6564,
+        "reason": "Semantic similarity to technique description (score: 0.66)",
+        "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1685.004",
+        "technique_name": "Disable or Modify Linux Audit System Log",
+        "match_source": "semantic_match",
+        "confidence": 0.6949,
+        "reason": "Semantic similarity to technique description (score: 0.69)",
+        "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs."
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1204",
+        "technique_name": "User Execution",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "Upon user execution, the payload executed Rundll32 to load a secondary Rust payload into memory."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1037.001",
+        "technique_name": "Logon Script (Windows)",
+        "match_source": "semantic_match",
+        "confidence": 0.6337,
+        "reason": "Semantic similarity to technique description (score: 0.63)",
+        "system_evidence": "Once inside the perimeter, the threat actors maintained persistence through legitimate remote desktop access rather than deploying traditional malware. Operators executed ntdsutil to create copies of the Active Directory database."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1110.004",
+        "technique_name": "Credential Stuffing",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "Volt Typhoon actors compromised critical infrastructure organizations by utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "match_source": "semantic_match",
+        "confidence": 0.6454,
+        "reason": "Semantic similarity to technique description (score: 0.65)",
+        "system_evidence": "The actors targeted legacy non-production tenant environments using password spray attacks to compromise non-MFA enabled service accounts. After authenticating, the adversary created rogue OAuth applications and assigned high-privilege application permissions (such as Mail.ReadWrite) via Microsoft Graph API."
+      },
+      {
+        "eval_id": "EVAL-007",
+        "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+        "technique_id": "T1564.003",
+        "technique_name": "Hidden Window",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "Upon interaction, embedded batch scripts executed PowerShell with hidden window flags."
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1556.009",
+        "technique_name": "Conditional Access Policies",
+        "match_source": "keyword_match",
+        "confidence": 0.95,
+        "reason": "Exact keyword/alias match",
+        "system_evidence": "The actors leveraged cloud administrative privileges to disable security agents and modified conditional access policies across Okta and Azure Active Directory."
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1055.001",
+        "technique_name": "Dynamic-link Library Injection",
+        "match_source": "semantic_match",
+        "confidence": 0.6513,
+        "reason": "Semantic similarity to technique description (score: 0.65)",
+        "system_evidence": "The attackers exploited a vulnerability in VLC Media Player to execute custom backdoor loader DLLs via DLL side-loading."
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1574.001",
+        "technique_name": "DLL",
+        "match_source": "semantic_match",
+        "confidence": 0.655,
+        "reason": "Semantic similarity to technique description (score: 0.65)",
+        "system_evidence": "The attackers exploited a vulnerability in VLC Media Player to execute custom backdoor loader DLLs via DLL side-loading."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1012",
+        "technique_name": "Query Registry",
+        "match_source": "semantic_match",
+        "confidence": 0.6458,
+        "reason": "Semantic similarity to technique description (score: 0.65)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys. For command and control, the backdoor exchanged encrypted beacon payloads over DNS queries."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1055.001",
+        "technique_name": "Dynamic-link Library Injection",
+        "match_source": "semantic_match",
+        "confidence": 0.6358,
+        "reason": "Semantic similarity to technique description (score: 0.64)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1112",
+        "technique_name": "Modify Registry",
+        "match_source": "semantic_match",
+        "confidence": 0.6668,
+        "reason": "Semantic similarity to technique description (score: 0.67)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1216.002",
+        "technique_name": "SyncAppvPublishingServer",
+        "match_source": "semantic_match",
+        "confidence": 0.6273,
+        "reason": "Semantic similarity to technique description (score: 0.63)",
+        "system_evidence": "Once executed, the malicious macro initiates PowerShell scripts that download remote access tools such as ScreenConnect and RemoteUtilities. The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1218.009",
+        "technique_name": "Regsvcs/Regasm",
+        "match_source": "semantic_match",
+        "confidence": 0.699,
+        "reason": "Semantic similarity to technique description (score: 0.70)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1543.003",
+        "technique_name": "Windows Service",
+        "match_source": "semantic_match",
+        "confidence": 0.6464,
+        "reason": "Semantic similarity to technique description (score: 0.65)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1546.009",
+        "technique_name": "AppCert DLLs",
+        "match_source": "semantic_match",
+        "confidence": 0.6786,
+        "reason": "Semantic similarity to technique description (score: 0.68)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1546.010",
+        "technique_name": "AppInit DLLs",
+        "match_source": "semantic_match",
+        "confidence": 0.6686,
+        "reason": "Semantic similarity to technique description (score: 0.67)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1574.011",
+        "technique_name": "Services Registry Permissions Weakness",
+        "match_source": "semantic_match",
+        "confidence": 0.6839,
+        "reason": "Semantic similarity to technique description (score: 0.68)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1574.014",
+        "technique_name": "AppDomainManager",
+        "match_source": "semantic_match",
+        "confidence": 0.6294,
+        "reason": "Semantic similarity to technique description (score: 0.63)",
+        "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1127",
+        "technique_name": "Trusted Developer Utilities Proxy Execution",
+        "match_source": "semantic_match",
+        "confidence": 0.638,
+        "reason": "Semantic similarity to technique description (score: 0.64)",
+        "system_evidence": "For privilege escalation and defense evasion, the threat actor used cmstp to bypass AppLocker rules and install root certificates into the trusted store."
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "technique_id": "T1546.016",
+        "technique_name": "Installer Packages",
+        "match_source": "semantic_match",
+        "confidence": 0.6504,
+        "reason": "Semantic similarity to technique description (score: 0.65)",
+        "system_evidence": "Once executed, the macro executed installutil to bypass binary execution restrictions and install a backdoor. The backdoor used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings to authoritative nameservers."
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "technique_id": "T1574.005",
+        "technique_name": "Executable Installer File Permissions Weakness",
+        "match_source": "semantic_match",
+        "confidence": 0.6407,
+        "reason": "Semantic similarity to technique description (score: 0.64)",
+        "system_evidence": "Once executed, the macro executed installutil to bypass binary execution restrictions and install a backdoor. The backdoor used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings to authoritative nameservers."
+      }
+    ],
+    "false_negatives": [
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "Russian SVR cyber actors exploiting CVE-2023-42793 in JetBrains TeamCity servers to gain initial access."
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1053.005",
+        "technique_name": "Scheduled Task",
+        "mention_type": "explicit",
+        "evidence_span": "created scheduled tasks configured to execute hourly."
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1047",
+        "technique_name": "Windows Management Instrumentation",
+        "mention_type": "explicit",
+        "evidence_span": "SVR operators subsequently used wmic to gather local network configuration details and active user accounts"
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1087.001",
+        "technique_name": "Local Account Discovery",
+        "mention_type": "behavioural",
+        "evidence_span": "used wmic to gather local network configuration details and active user accounts"
+      },
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "technique_id": "T1021.002",
+        "technique_name": "SMB/Windows Admin Shares",
+        "mention_type": "behavioural",
+        "evidence_span": "before initiating lateral movement via SMB."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "UNC3886 exploiting zero-day vulnerabilities in VMware ESXi hosts."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1562.001",
+        "technique_name": "Disable or Modify Tools",
+        "mention_type": "behavioural",
+        "evidence_span": "altered hypervisor logging daemon configurations to suppress audit logs."
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "technique_id": "T1003.001",
+        "technique_name": "LSASS Memory",
+        "mention_type": "behavioural",
+        "evidence_span": "UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions"
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1482",
+        "technique_name": "Domain Trust Discovery",
+        "mention_type": "behavioural",
+        "evidence_span": "The malware enumerated network domain trust relationships"
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1003.002",
+        "technique_name": "Security Account Manager",
+        "mention_type": "behavioural",
+        "evidence_span": "dumping the SAM database"
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1490",
+        "technique_name": "Inhibit System Recovery",
+        "mention_type": "behavioural",
+        "evidence_span": "stopped backup services and utilized cipher.exe and vssadmin to delete shadow copies before encrypting disk volumes."
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "technique_id": "T1486",
+        "technique_name": "Data Encrypted for Impact",
+        "mention_type": "behavioural",
+        "evidence_span": "before encrypting disk volumes."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1566.001",
+        "technique_name": "Spearphishing Attachment",
+        "mention_type": "explicit",
+        "evidence_span": "spearphishing emails delivering malicious Word documents with VBA macros."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1059.005",
+        "technique_name": "Visual Basic",
+        "mention_type": "behavioural",
+        "evidence_span": "The VBA script executes a VBScript payload"
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1102.001",
+        "technique_name": "Dead Drop Resolver",
+        "mention_type": "explicit",
+        "evidence_span": "contacts attacker-controlled Telegram channels acting as dead drop resolvers to retrieve active C2 IP addresses."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1113",
+        "technique_name": "Screen Capture",
+        "mention_type": "explicit",
+        "evidence_span": "The backdoor regularly takes screen capture images"
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1560.001",
+        "technique_name": "Archive via Utility",
+        "mention_type": "behavioural",
+        "evidence_span": "stages collected documents into password-protected RAR archives for exfiltration over HTTP."
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "technique_id": "T1071.001",
+        "technique_name": "Web Protocols",
+        "mention_type": "behavioural",
+        "evidence_span": "for exfiltration over HTTP."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts",
+        "mention_type": "explicit",
+        "evidence_span": "utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances."
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1053.005",
+        "technique_name": "Scheduled Task",
+        "mention_type": "explicit",
+        "evidence_span": "executed living-off-the-land binaries including schtasks to establish scheduled tasks"
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "technique_id": "T1140",
+        "technique_name": "Deobfuscate/Decode Files or Information",
+        "mention_type": "explicit",
+        "evidence_span": "used certutil to encode staged staging files."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1110.003",
+        "technique_name": "Password Spraying",
+        "mention_type": "behavioural",
+        "evidence_span": "using password spray attacks to compromise non-MFA enabled service accounts."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1078.004",
+        "technique_name": "Cloud Accounts",
+        "mention_type": "behavioural",
+        "evidence_span": "compromise non-MFA enabled service accounts."
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "technique_id": "T1114.002",
+        "technique_name": "Remote Email Collection",
+        "mention_type": "behavioural",
+        "evidence_span": "conducted automated email search and exfiltration targeting corporate executive inboxes."
+      },
+      {
+        "eval_id": "EVAL-007",
+        "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+        "technique_id": "T1566.001",
+        "technique_name": "Spearphishing Attachment",
+        "mention_type": "behavioural",
+        "evidence_span": "initiating from reply-chain email hijacking. The user opened a password-protected zip file containing a malicious OneNote (.one) document."
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1566.004",
+        "technique_name": "Spearphishing Voice",
+        "mention_type": "behavioural",
+        "evidence_span": "The group conducted voice phishing (vishing) calls to corporate IT helpdesk personnel, impersonating employees to request MFA token resets"
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "technique_id": "T1562.001",
+        "technique_name": "Disable or Modify Tools",
+        "mention_type": "behavioural",
+        "evidence_span": "leveraged cloud administrative privileges to disable security agents"
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1574.002",
+        "technique_name": "DLL Side-Loading",
+        "mention_type": "explicit",
+        "evidence_span": "execute custom backdoor loader DLLs via DLL side-loading."
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1558.004",
+        "technique_name": "AS-REP Roasting",
+        "mention_type": "explicit",
+        "evidence_span": "deployed Mimikatz and executed ASREPRoasting attacks against directory accounts"
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "technique_id": "T1543.003",
+        "technique_name": "Windows Service",
+        "mention_type": "behavioural",
+        "evidence_span": "established persistence by installing a malicious service"
+      },
+      {
+        "eval_id": "EVAL-010",
+        "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+        "technique_id": "T1047",
+        "technique_name": "Windows Management Instrumentation",
+        "mention_type": "explicit",
+        "evidence_span": "used WMI to execute payloads on domain controllers."
+      },
+      {
+        "eval_id": "EVAL-010",
+        "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+        "technique_id": "T1486",
+        "technique_name": "Data Encrypted for Impact",
+        "mention_type": "behavioural",
+        "evidence_span": "before deploying ransomware across the enterprise via PsExec."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1566.002",
+        "technique_name": "Spearphishing Link",
+        "mention_type": "behavioural",
+        "evidence_span": "spearphishing emails with malicious PDF attachments containing hyperlinked lure documents."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1219",
+        "technique_name": "Remote Access Software",
+        "mention_type": "behavioural",
+        "evidence_span": "download remote access tools such as ScreenConnect and RemoteUtilities."
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "technique_id": "T1071.004",
+        "technique_name": "DNS",
+        "mention_type": "behavioural",
+        "evidence_span": "exchanged encrypted beacon payloads over DNS queries."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1566.002",
+        "technique_name": "Spearphishing Link",
+        "mention_type": "behavioural",
+        "evidence_span": "sharing fake meeting invitations containing credential phishing links."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1539",
+        "technique_name": "Steal Web Session Cookie",
+        "mention_type": "behavioural",
+        "evidence_span": "redirected victims to reverse-proxy login portals that intercepted MFA session cookies in real time."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts",
+        "mention_type": "behavioural",
+        "evidence_span": "APT42 subsequently logged into victim webmail accounts"
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1114.002",
+        "technique_name": "Remote Email Collection",
+        "mention_type": "behavioural",
+        "evidence_span": "exported full mailbox archives to external cloud storage."
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "technique_id": "T1567.002",
+        "technique_name": "Exfiltration to Cloud Storage",
+        "mention_type": "behavioural",
+        "evidence_span": "exported full mailbox archives to external cloud storage."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "compromised target perimeter gateways through known vulnerability exploits."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1197",
+        "technique_name": "BITS Jobs",
+        "mention_type": "explicit",
+        "evidence_span": "utilized bitsadmin to download additional reconnaissance scripts."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1553.004",
+        "technique_name": "Install Root Certificate",
+        "mention_type": "behavioural",
+        "evidence_span": "install root certificates into the trusted store."
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "technique_id": "T1071.001",
+        "technique_name": "Web Protocols",
+        "mention_type": "behavioural",
+        "evidence_span": "communicated over HTTPS with TLS certificate validation disabled."
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "mention_type": "behavioural",
+        "evidence_span": "injected SQL commands into public web endpoints to achieve unauthenticated remote code execution."
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "technique_id": "T1005",
+        "technique_name": "Data from Local System",
+        "mention_type": "behavioural",
+        "evidence_span": "extracted database connection strings, enumerated available stored files"
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "technique_id": "T1041",
+        "technique_name": "Exfiltration Over C2 Channel",
+        "mention_type": "behavioural",
+        "evidence_span": "and exfiltrated terabytes of sensitive enterprise records before issuing extortion demands."
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "technique_id": "T1071.004",
+        "technique_name": "DNS",
+        "mention_type": "behavioural",
+        "evidence_span": "used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings"
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "technique_id": "T1083",
+        "technique_name": "File and Directory Discovery",
+        "mention_type": "behavioural",
+        "evidence_span": "exfiltrate stolen internal directory listings to authoritative nameservers."
+      }
+    ],
+    "per_report_breakdown": [
+      {
+        "eval_id": "EVAL-001",
+        "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857,
+        "ground_truth_count": 6,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-002",
+        "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+        "tp": 0,
+        "fp": 5,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 3,
+        "predicted_count": 5
+      },
+      {
+        "eval_id": "EVAL-003",
+        "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+        "tp": 3,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.75,
+        "recall": 0.4286,
+        "f1": 0.5455,
+        "ground_truth_count": 7,
+        "predicted_count": 4
+      },
+      {
+        "eval_id": "EVAL-004",
+        "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+        "tp": 1,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.1429,
+        "f1": 0.25,
+        "ground_truth_count": 7,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-005",
+        "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+        "tp": 3,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1": 0.5455,
+        "ground_truth_count": 6,
+        "predicted_count": 5
+      },
+      {
+        "eval_id": "EVAL-006",
+        "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 3,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-007",
+        "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "ground_truth_count": 5,
+        "predicted_count": 5
+      },
+      {
+        "eval_id": "EVAL-008",
+        "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4,
+        "ground_truth_count": 3,
+        "predicted_count": 2
+      },
+      {
+        "eval_id": "EVAL-009",
+        "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.3333,
+        "recall": 0.25,
+        "f1": 0.2857,
+        "ground_truth_count": 4,
+        "predicted_count": 3
+      },
+      {
+        "eval_id": "EVAL-010",
+        "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "ground_truth_count": 5,
+        "predicted_count": 3
+      },
+      {
+        "eval_id": "EVAL-011",
+        "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+        "tp": 3,
+        "fp": 10,
+        "fn": 3,
+        "precision": 0.2308,
+        "recall": 0.5,
+        "f1": 0.3158,
+        "ground_truth_count": 6,
+        "predicted_count": 13
+      },
+      {
+        "eval_id": "EVAL-012",
+        "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ground_truth_count": 5,
+        "predicted_count": 0
+      },
+      {
+        "eval_id": "EVAL-013",
+        "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+        "tp": 1,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857,
+        "ground_truth_count": 5,
+        "predicted_count": 2
+      },
+      {
+        "eval_id": "EVAL-014",
+        "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ground_truth_count": 4,
+        "predicted_count": 1
+      },
+      {
+        "eval_id": "EVAL-015",
+        "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "ground_truth_count": 4,
+        "predicted_count": 4
+      }
+    ]
+  },
+  "delta_vs_baseline": {
+    "delta_precision": -0.3533,
+    "delta_recall": 0.0548,
+    "delta_f1": -0.0222,
+    "delta_behavioural_recall": 0.0909
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.55,
+      "precision": 0.1472,
+      "recall": 0.4658,
+      "f1_score": 0.2237,
+      "explicit_recall": 0.6552,
+      "behavioural_recall": 0.3409,
+      "tp": 34,
+      "fp": 197,
+      "fn": 39
+    },
+    {
+      "threshold": 0.58,
+      "precision": 0.2295,
+      "recall": 0.3836,
+      "f1_score": 0.2872,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.25,
+      "tp": 28,
+      "fp": 94,
+      "fn": 45
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.3012,
+      "recall": 0.3425,
+      "f1_score": 0.3205,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.1818,
+      "tp": 25,
+      "fp": 58,
+      "fn": 48
+    },
+    {
+      "threshold": 0.62,
+      "precision": 0.48,
+      "recall": 0.3288,
+      "f1_score": 0.3902,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.1591,
+      "tp": 24,
+      "fp": 26,
+      "fn": 49
+    },
+    {
+      "threshold": 0.64,
+      "precision": 0.5366,
+      "recall": 0.3014,
+      "f1_score": 0.386,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.1136,
+      "tp": 22,
+      "fp": 19,
+      "fn": 51
+    },
+    {
+      "threshold": 0.66,
+      "precision": 0.6774,
+      "recall": 0.2877,
+      "f1_score": 0.4038,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.0909,
+      "tp": 21,
+      "fp": 10,
+      "fn": 52
+    },
+    {
+      "threshold": 0.68,
+      "precision": 0.7407,
+      "recall": 0.274,
+      "f1_score": 0.4,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.0682,
+      "tp": 20,
+      "fp": 7,
+      "fn": 53
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.8333,
+      "recall": 0.274,
+      "f1_score": 0.4124,
+      "explicit_recall": 0.5862,
+      "behavioural_recall": 0.0682,
+      "tp": 20,
+      "fp": 4,
+      "fn": 53
+    }
+  ],
+  "false_positives": [
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "technique_id": "T1059.012",
+      "technique_name": "Hypervisor CLI",
+      "match_source": "semantic_match",
+      "confidence": 0.6362,
+      "reason": "Semantic similarity to technique description (score: 0.64)",
+      "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+    },
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "technique_id": "T1564.006",
+      "technique_name": "Run Virtual Instance",
+      "match_source": "semantic_match",
+      "confidence": 0.6224,
+      "reason": "Semantic similarity to technique description (score: 0.62)",
+      "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+    },
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "technique_id": "T1654",
+      "technique_name": "Log Enumeration",
+      "match_source": "semantic_match",
+      "confidence": 0.6441,
+      "reason": "Semantic similarity to technique description (score: 0.64)",
+      "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+    },
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "technique_id": "T1673",
+      "technique_name": "Virtual Machine Discovery",
+      "match_source": "semantic_match",
+      "confidence": 0.6564,
+      "reason": "Semantic similarity to technique description (score: 0.66)",
+      "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs. UNC3886 extracted memory dumps of the host process to harvest credentials belonging to active virtual machine sessions, facilitating unrestricted access across the tenant infrastructure."
+    },
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "technique_id": "T1685.004",
+      "technique_name": "Disable or Modify Linux Audit System Log",
+      "match_source": "semantic_match",
+      "confidence": 0.6949,
+      "reason": "Semantic similarity to technique description (score: 0.69)",
+      "system_evidence": "To evade detection, the threat actor altered hypervisor logging daemon configurations to suppress audit logs."
+    },
+    {
+      "eval_id": "EVAL-003",
+      "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+      "technique_id": "T1204",
+      "technique_name": "User Execution",
+      "match_source": "keyword_match",
+      "confidence": 0.95,
+      "reason": "Exact keyword/alias match",
+      "system_evidence": "Upon user execution, the payload executed Rundll32 to load a secondary Rust payload into memory."
+    },
+    {
+      "eval_id": "EVAL-005",
+      "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+      "technique_id": "T1037.001",
+      "technique_name": "Logon Script (Windows)",
+      "match_source": "semantic_match",
+      "confidence": 0.6337,
+      "reason": "Semantic similarity to technique description (score: 0.63)",
+      "system_evidence": "Once inside the perimeter, the threat actors maintained persistence through legitimate remote desktop access rather than deploying traditional malware. Operators executed ntdsutil to create copies of the Active Directory database."
+    },
+    {
+      "eval_id": "EVAL-005",
+      "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+      "technique_id": "T1110.004",
+      "technique_name": "Credential Stuffing",
+      "match_source": "keyword_match",
+      "confidence": 0.95,
+      "reason": "Exact keyword/alias match",
+      "system_evidence": "Volt Typhoon actors compromised critical infrastructure organizations by utilizing valid accounts obtained through password spraying and credential stuffing against VPN appliances."
+    },
+    {
+      "eval_id": "EVAL-006",
+      "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+      "technique_id": "T1528",
+      "technique_name": "Steal Application Access Token",
+      "match_source": "semantic_match",
+      "confidence": 0.6454,
+      "reason": "Semantic similarity to technique description (score: 0.65)",
+      "system_evidence": "The actors targeted legacy non-production tenant environments using password spray attacks to compromise non-MFA enabled service accounts. After authenticating, the adversary created rogue OAuth applications and assigned high-privilege application permissions (such as Mail.ReadWrite) via Microsoft Graph API."
+    },
+    {
+      "eval_id": "EVAL-007",
+      "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+      "technique_id": "T1564.003",
+      "technique_name": "Hidden Window",
+      "match_source": "keyword_match",
+      "confidence": 0.95,
+      "reason": "Exact keyword/alias match",
+      "system_evidence": "Upon interaction, embedded batch scripts executed PowerShell with hidden window flags."
+    },
+    {
+      "eval_id": "EVAL-008",
+      "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+      "technique_id": "T1556.009",
+      "technique_name": "Conditional Access Policies",
+      "match_source": "keyword_match",
+      "confidence": 0.95,
+      "reason": "Exact keyword/alias match",
+      "system_evidence": "The actors leveraged cloud administrative privileges to disable security agents and modified conditional access policies across Okta and Azure Active Directory."
+    },
+    {
+      "eval_id": "EVAL-009",
+      "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+      "technique_id": "T1055.001",
+      "technique_name": "Dynamic-link Library Injection",
+      "match_source": "semantic_match",
+      "confidence": 0.6513,
+      "reason": "Semantic similarity to technique description (score: 0.65)",
+      "system_evidence": "The attackers exploited a vulnerability in VLC Media Player to execute custom backdoor loader DLLs via DLL side-loading."
+    },
+    {
+      "eval_id": "EVAL-009",
+      "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+      "technique_id": "T1574.001",
+      "technique_name": "DLL",
+      "match_source": "semantic_match",
+      "confidence": 0.655,
+      "reason": "Semantic similarity to technique description (score: 0.65)",
+      "system_evidence": "The attackers exploited a vulnerability in VLC Media Player to execute custom backdoor loader DLLs via DLL side-loading."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1012",
+      "technique_name": "Query Registry",
+      "match_source": "semantic_match",
+      "confidence": 0.6458,
+      "reason": "Semantic similarity to technique description (score: 0.65)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys. For command and control, the backdoor exchanged encrypted beacon payloads over DNS queries."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1055.001",
+      "technique_name": "Dynamic-link Library Injection",
+      "match_source": "semantic_match",
+      "confidence": 0.6358,
+      "reason": "Semantic similarity to technique description (score: 0.64)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1112",
+      "technique_name": "Modify Registry",
+      "match_source": "semantic_match",
+      "confidence": 0.6668,
+      "reason": "Semantic similarity to technique description (score: 0.67)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1216.002",
+      "technique_name": "SyncAppvPublishingServer",
+      "match_source": "semantic_match",
+      "confidence": 0.6273,
+      "reason": "Semantic similarity to technique description (score: 0.63)",
+      "system_evidence": "Once executed, the malicious macro initiates PowerShell scripts that download remote access tools such as ScreenConnect and RemoteUtilities. The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1218.009",
+      "technique_name": "Regsvcs/Regasm",
+      "match_source": "semantic_match",
+      "confidence": 0.699,
+      "reason": "Semantic similarity to technique description (score: 0.70)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1543.003",
+      "technique_name": "Windows Service",
+      "match_source": "semantic_match",
+      "confidence": 0.6464,
+      "reason": "Semantic similarity to technique description (score: 0.65)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1546.009",
+      "technique_name": "AppCert DLLs",
+      "match_source": "semantic_match",
+      "confidence": 0.6786,
+      "reason": "Semantic similarity to technique description (score: 0.68)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1546.010",
+      "technique_name": "AppInit DLLs",
+      "match_source": "semantic_match",
+      "confidence": 0.6686,
+      "reason": "Semantic similarity to technique description (score: 0.67)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1574.011",
+      "technique_name": "Services Registry Permissions Weakness",
+      "match_source": "semantic_match",
+      "confidence": 0.6839,
+      "reason": "Semantic similarity to technique description (score: 0.68)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "technique_id": "T1574.014",
+      "technique_name": "AppDomainManager",
+      "match_source": "semantic_match",
+      "confidence": 0.6294,
+      "reason": "Semantic similarity to technique description (score: 0.63)",
+      "system_evidence": "The threat actors used regsvr32 to execute DLL payloads and added entries to the Windows registry startup keys."
+    },
+    {
+      "eval_id": "EVAL-013",
+      "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+      "technique_id": "T1127",
+      "technique_name": "Trusted Developer Utilities Proxy Execution",
+      "match_source": "semantic_match",
+      "confidence": 0.638,
+      "reason": "Semantic similarity to technique description (score: 0.64)",
+      "system_evidence": "For privilege escalation and defense evasion, the threat actor used cmstp to bypass AppLocker rules and install root certificates into the trusted store."
+    },
+    {
+      "eval_id": "EVAL-015",
+      "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+      "technique_id": "T1546.016",
+      "technique_name": "Installer Packages",
+      "match_source": "semantic_match",
+      "confidence": 0.6504,
+      "reason": "Semantic similarity to technique description (score: 0.65)",
+      "system_evidence": "Once executed, the macro executed installutil to bypass binary execution restrictions and install a backdoor. The backdoor used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings to authoritative nameservers."
+    },
+    {
+      "eval_id": "EVAL-015",
+      "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+      "technique_id": "T1574.005",
+      "technique_name": "Executable Installer File Permissions Weakness",
+      "match_source": "semantic_match",
+      "confidence": 0.6407,
+      "reason": "Semantic similarity to technique description (score: 0.64)",
+      "system_evidence": "Once executed, the macro executed installutil to bypass binary execution restrictions and install a backdoor. The backdoor used DNS tunneling to transmit encoded commands and exfiltrate stolen internal directory listings to authoritative nameservers."
+    }
+  ],
+  "per_report_breakdown": [
+    {
+      "eval_id": "EVAL-001",
+      "report_title": "CISA AA23-347A: Russian Foreign Intelligence Service (SVR) Exploiting CVE-2023-42793 in JetBrains TeamCity",
+      "tp": 1,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.1667,
+      "f1": 0.2857,
+      "ground_truth_count": 6,
+      "predicted_count": 1
+    },
+    {
+      "eval_id": "EVAL-002",
+      "report_title": "Mandiant: Threat Actor UNC3886 Deep-Dive in VMware ESXi and vCenter",
+      "tp": 0,
+      "fp": 5,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ground_truth_count": 3,
+      "predicted_count": 5
+    },
+    {
+      "eval_id": "EVAL-003",
+      "report_title": "Unit 42: ALPHV / BlackCat Ransomware In-Depth Analysis",
+      "tp": 3,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.75,
+      "recall": 0.4286,
+      "f1": 0.5455,
+      "ground_truth_count": 7,
+      "predicted_count": 4
+    },
+    {
+      "eval_id": "EVAL-004",
+      "report_title": "ESET Research: Gamaredon Group Targeting Ukrainian Government Entities",
+      "tp": 1,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.1429,
+      "f1": 0.25,
+      "ground_truth_count": 7,
+      "predicted_count": 1
+    },
+    {
+      "eval_id": "EVAL-005",
+      "report_title": "CISA AA24-038A: PRC State-Sponsored Actors (Volt Typhoon) Living off the Land",
+      "tp": 3,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.6,
+      "recall": 0.5,
+      "f1": 0.5455,
+      "ground_truth_count": 6,
+      "predicted_count": 5
+    },
+    {
+      "eval_id": "EVAL-006",
+      "report_title": "Microsoft Threat Intelligence: Midnight Blizzard OAuth Application Consent Abuse",
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ground_truth_count": 3,
+      "predicted_count": 1
+    },
+    {
+      "eval_id": "EVAL-007",
+      "report_title": "Red Canary: QakBot Infection Vector and Lateral Propagation Analysis",
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "ground_truth_count": 5,
+      "predicted_count": 5
+    },
+    {
+      "eval_id": "EVAL-008",
+      "report_title": "SentinelLabs: Scattered Spider Identity Provider Attacks and Helpdesk Social Engineering",
+      "tp": 1,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4,
+      "ground_truth_count": 3,
+      "predicted_count": 2
+    },
+    {
+      "eval_id": "EVAL-009",
+      "report_title": "Symantec: Cicada (APT10) Large-Scale Campaign Targeting Multiple Sectors",
+      "tp": 1,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.3333,
+      "recall": 0.25,
+      "f1": 0.2857,
+      "ground_truth_count": 4,
+      "predicted_count": 3
+    },
+    {
+      "eval_id": "EVAL-010",
+      "report_title": "The DFIR Report: From Bumblebee to Quantum Ransomware in 4 Hours",
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "ground_truth_count": 5,
+      "predicted_count": 3
+    },
+    {
+      "eval_id": "EVAL-011",
+      "report_title": "CISA AA22-040A: Iranian Government-Sponsored Actors (MuddyWater)",
+      "tp": 3,
+      "fp": 10,
+      "fn": 3,
+      "precision": 0.2308,
+      "recall": 0.5,
+      "f1": 0.3158,
+      "ground_truth_count": 6,
+      "predicted_count": 13
+    },
+    {
+      "eval_id": "EVAL-012",
+      "report_title": "Mandiant: APT42 Spear-Phishing Targeting Activists and Think Tanks",
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ground_truth_count": 5,
+      "predicted_count": 0
+    },
+    {
+      "eval_id": "EVAL-013",
+      "report_title": "Trend Micro: Earth Lusca Cyber Espionage and Virtual Private Server C2",
+      "tp": 1,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.2857,
+      "ground_truth_count": 5,
+      "predicted_count": 2
+    },
+    {
+      "eval_id": "EVAL-014",
+      "report_title": "Unit 42: CL0P Ransomware Zero-Day Mass Exploitation Campaigns",
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "ground_truth_count": 4,
+      "predicted_count": 1
+    },
+    {
+      "eval_id": "EVAL-015",
+      "report_title": "ESET Research: OilRig (APT34) Deploying Solar and DNS Tunneling Backdoors",
+      "tp": 2,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "ground_truth_count": 4,
+      "predicted_count": 4
+    }
+  ],
+  "overall_metrics": {
+    "true_positives": 24,
+    "false_positives": 26,
+    "false_negatives": 49,
+    "precision": 0.48,
+    "recall": 0.3288,
+    "f1_score": 0.3902,
+    "explicit_recall": 0.5862,
+    "behavioural_recall": 0.1591,
+    "explicit_tp": 17,
+    "explicit_total": 29,
+    "behavioural_tp": 7,
+    "behavioural_total": 44
+  },
+  "mention_type_breakdown": {
+    "explicit_named": {
+      "ground_truth_count": 29,
+      "true_positives": 17,
+      "recall": 0.5862
+    },
+    "behavioural_described": {
+      "ground_truth_count": 44,
+      "true_positives": 7,
+      "recall": 0.1591
+    }
+  }
+}

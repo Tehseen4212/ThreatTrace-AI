@@ -49,3 +49,5 @@ build/
 
 data/raw/cti/*.pdf
 desktop.ini
+scratch/
+.pytest_cache/

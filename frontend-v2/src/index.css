@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f1fcf5;
+  --surface: #ffffff;
+  --surface-low: #ebf6ef;
+  --surface-container: #e5f1ea;
+  --surface-high: #dfebe4;
+  --primary: #003b1b;
+  --primary-container: #14532d;
+  --secondary: #0a6c44;
+  --secondary-container: #9ff5c1;
+  --muted: #717970;
+  --text-primary: #141e1a;
+  --border: #c0c9be;
+
+  /* Universal Semantic Badge Taxonomy */
+  --badge-observed: #238636;
+  --badge-reconstructed: #B7791F;
+  --badge-predicted: #2563EB;
+  --badge-critical: #C53030;
+  --badge-info: #176B67;
+  --badge-success: #2F855A;
+  --badge-disabled: #6B7280;
+}
+
+body {
+  margin: 0;
+  font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  vertical-align: middle;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ebf6ef;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c9be;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #717970;
+}
