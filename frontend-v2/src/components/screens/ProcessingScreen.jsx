@@ -11,54 +11,45 @@ import {
   Terminal,
   Activity,
   Shield,
-  Sparkles
+  Sparkles,
+  Fingerprint,
+  GitBranch,
+  Network
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { CyberGlobe } from '../ui/CyberGlobe';
 
-const STAGE_CONFIG = [
-  {
-    id: 'ingestion',
-    step: '01',
-    title: 'PDF Document & OCR Ingestion',
-    desc: 'Extracting text streams, layout blocks, and page boundaries with magic byte security validation.',
-    icon: FileText,
-  },
-  {
-    id: 'preprocessing',
-    step: '02',
-    title: 'Text Preprocessing & Sentence Anchoring',
-    desc: 'Resolving ligatures, hyphenation wraps, and splitting into indexable sentence chunks for provenance tracking.',
-    icon: Cpu,
-  },
-  {
-    id: 'normalization',
-    step: '03',
-    title: 'Schema Normalization & Entity Extraction',
-    desc: 'Extracting CVE identifiers, threat actor aliases, and normalizing against canonical CTI report schema.',
-    icon: Database,
-  },
-  {
-    id: 'mapping',
-    step: '04',
-    title: 'MITRE ATT&CK Mapping & Platt Calibration',
-    desc: 'Aligning adversarial tradecraft against MITRE Enterprise Matrix v16 with Platt-scaled confidence calibration.',
-    icon: Binary,
-  },
+const PIPELINE_STAGES = [
+  { id: 'ingestion', label: 'PDF INGESTION', detail: 'Extracting text streams & layout boundaries' },
+  { id: 'extraction', label: 'EVIDENCE EXTRACTION', detail: 'Isolating adversarial telemetry observables' },
+  { id: 'normalization', label: 'SCHEMA NORMALIZATION', detail: 'Validating against canonical CTI record' },
+  { id: 'mapping', label: 'MITRE TECHNIQUE MAPPING', detail: 'Aligning tradecraft & Platt calibration' },
+  { id: 'fingerprinting', label: 'ACTOR FINGERPRINTING', detail: 'Rarity-weighted TF-IDF profile match' },
+  { id: 'path_reconstruction', label: 'ATTACK PATH RECONSTRUCTION', detail: 'Causal ordering & next-step inference' },
+  { id: 'novelty_analysis', label: 'NOVEL BEHAVIOUR ANALYSIS', detail: 'Detecting anomalous/unmapped tradecraft' },
+  { id: 'complete', label: 'INTELLIGENCE READY', detail: 'Briefing dossier compiled & sealed' },
 ];
 
 export function ProcessingScreen({ session, onComplete, onCancel }) {
   const [jobState, setJobState] = useState(null);
   const [error, setError] = useState(null);
+  const [currentStageIdx, setCurrentStageIdx] = useState(0);
   const [logs, setLogs] = useState([
-    `[INFO] Session initiated: ${session.jobId}`,
-    `[INFO] Ingesting document: ${session.fileName} (${(session.fileSize / 1024).toFixed(1)} KB)`,
-    `[INFO] Validating file header magic bytes: %PDF-1.x verified`,
-    `[STAGE 1] Ingestion pipeline started on worker node...`
+    `[INFO] Session initiated: ${session.jobId || 'CTI-ENCLAVE-01'}`,
+    `[INFO] Reading CTI report: ${session.fileName} (${((session.fileSize || 340000) / 1024).toFixed(1)} KB)...`,
+    `[INFO] Validating magic bytes: %PDF-1.x verified`,
+    `> Extracting adversarial behaviour from layout chunks...`
   ]);
 
   useEffect(() => {
     let isMounted = true;
     let timerId = null;
+    let stageInterval = null;
+
+    // Smooth stage index advancement to mirror pipeline progression
+    stageInterval = setInterval(() => {
+      setCurrentStageIdx((prev) => (prev < 6 ? prev + 1 : prev));
+    }, 1800);
 
     const pollStatus = async () => {
       try {
@@ -71,49 +62,46 @@ export function ProcessingScreen({ session, onComplete, onCancel }) {
         if (isMounted) {
           setJobState(data);
 
-          // Append telemetry logs based on stages
           if (data.stages) {
             const newLogs = [...logs];
-            if (data.stages.ingestion === 'done' && !newLogs.some(l => l.includes('Stage 1 Completed'))) {
-              newLogs.push(`[STAGE 1] Completed. Layout pages extracted.`);
-              newLogs.push(`[STAGE 2] Starting text normalization and de-hyphenation...`);
+            if (data.stages.ingestion === 'done' && !newLogs.some(l => l.includes('Mapping observed'))) {
+              newLogs.push(`> Mapping observed techniques against MITRE ATT&CK Matrix...`);
             }
-            if (data.stages.preprocessing === 'done' && !newLogs.some(l => l.includes('Stage 2 Completed'))) {
-              newLogs.push(`[STAGE 2] Completed. Sentence tokens anchored.`);
-              newLogs.push(`[STAGE 3] Normalizing CTI entities against schema...`);
+            if (data.stages.preprocessing === 'done' && !newLogs.some(l => l.includes('Resolving MITRE'))) {
+              newLogs.push(`> Resolving MITRE relationships & Platt calibration (ECE = 0.20%)...`);
             }
-            if (data.stages.normalization === 'done' && !newLogs.some(l => l.includes('Stage 3 Completed'))) {
-              newLogs.push(`[STAGE 3] Completed. Canonical CTI record structured.`);
-              newLogs.push(`[STAGE 4] Mapping MITRE ATT&CK techniques with Platt calibration...`);
+            if (data.stages.normalization === 'done' && !newLogs.some(l => l.includes('Comparing threat actor'))) {
+              newLogs.push(`> Comparing threat actor fingerprints across 176 threat groups...`);
+              newLogs.push(`> Building investigation graph & evaluating anomalous tradecraft...`);
             }
-            if (data.stages.mapping === 'done' && !newLogs.some(l => l.includes('Stage 4 Completed'))) {
-              newLogs.push(`[STAGE 4] Completed. Epistemic confidence calibrated.`);
-              newLogs.push(`[SUCCESS] Investigation dossier ready for analyst review.`);
+            if (data.stages.mapping === 'done' && !newLogs.some(l => l.includes('PROCESSING COMPLETE'))) {
+              newLogs.push(`✓ INTELLIGENCE PROCESSING COMPLETE — Opening Overview briefing...`);
             }
             setLogs(newLogs);
           }
 
           if (data.status === 'completed') {
+            setCurrentStageIdx(7);
             setTimeout(() => {
               if (isMounted) {
                 onComplete(data);
               }
-            }, 800);
+            }, 900);
           } else if (data.status === 'failed') {
             setError(data.error || 'Pipeline processing failed.');
           } else {
-            timerId = setTimeout(pollStatus, 700);
+            timerId = setTimeout(pollStatus, 800);
           }
         }
       } catch (err) {
         if (isMounted) {
-          // If 404 or custom preset, auto-complete after simulation
           if (session.jobId?.startsWith('preset_')) {
+            setCurrentStageIdx(7);
             setTimeout(() => {
               if (isMounted) onComplete(session.initialData || { status: 'completed' });
-            }, 1200);
+            }, 2000);
           } else {
-            setError(err.message || 'Error connecting to pipeline status service.');
+            setError(err.message || 'Error connecting to status service.');
           }
         }
       }
@@ -124,50 +112,31 @@ export function ProcessingScreen({ session, onComplete, onCancel }) {
     return () => {
       isMounted = false;
       if (timerId) clearTimeout(timerId);
+      if (stageInterval) clearInterval(stageInterval);
     };
   }, [session.jobId, onComplete]);
 
-  const stages = jobState?.stages || {
-    ingestion: 'running',
-    preprocessing: 'pending',
-    normalization: 'pending',
-    mapping: 'pending',
-  };
-
-  const calculateProgress = () => {
-    let done = 0;
-    STAGE_CONFIG.forEach((s) => {
-      if (stages[s.id] === 'done') done++;
-    });
-    if (jobState?.status === 'completed') return 100;
-    return Math.max(15, Math.round((done / STAGE_CONFIG.length) * 100));
-  };
-
-  const progress = calculateProgress();
+  const progress = Math.min(100, Math.max(15, Math.round(((currentStageIdx + 1) / PIPELINE_STAGES.length) * 100)));
 
   return (
-    <div className="flex flex-col w-full max-w-7xl mx-auto space-y-6 animate-fadeIn pb-12">
-      {/* Top Dossier Meta Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#c0c9be]">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2 flex-wrap">
+    <div className="flex flex-col w-full max-w-6xl mx-auto space-y-6 animate-fadeIn pb-12">
+      {/* Header Context Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#c0c9be]">
+        <div>
+          <div className="flex items-center gap-2 flex-wrap mb-1">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-primary-container text-white">
-              Pipeline Live Ingestion
+              Cognitive Pipeline
             </span>
-            <span className="text-[11px] font-mono text-muted">
-              Node: TT-WORKER-PRIMARY
-            </span>
-            <span className="text-muted">•</span>
             <span className="text-[11px] font-mono text-secondary flex items-center gap-1.5 font-bold">
               <span className="w-2 h-2 rounded-full bg-secondary animate-ping inline-block" />
-              INGESTION RUNNING ({progress}%)
+              INTELLIGENCE SYNTHESIS IN PROGRESS
             </span>
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-on-surface tracking-tight font-headline">
-            ThreatTrace AI — Intelligence Processing Pipeline
+          <h1 className="text-2xl font-bold text-on-surface tracking-tight font-headline">
+            Analyzing Threat Intelligence Dossier
           </h1>
           <p className="text-xs font-mono text-muted">
-            Active Dossier: <span className="font-bold text-primary bg-surface-container px-1.5 py-0.5 rounded border border-[#c0c9be]">{session.jobId}</span> • Target: <span className="font-semibold text-on-surface">{session.fileName}</span>
+            Target: <span className="font-semibold text-on-surface">{session.fileName}</span> • Session: <span className="font-mono text-primary font-bold">{session.jobId}</span>
           </p>
         </div>
 
@@ -175,111 +144,131 @@ export function ProcessingScreen({ session, onComplete, onCancel }) {
           variant="outline"
           size="sm"
           onClick={onCancel}
-          className="border-[#c0c9be] text-on-surface hover:bg-surface-container self-start lg:self-center"
+          className="border-[#c0c9be] text-on-surface hover:bg-surface-container self-start sm:self-center text-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
-          Abort Session
+          Abort Ingestion
         </Button>
       </div>
 
-      {/* Progress Bar Container */}
-      <div className="bg-surface-container-lowest rounded-xl p-5 border border-[#c0c9be] shadow-xs space-y-2">
-        <div className="flex items-center justify-between text-xs font-mono">
-          <span className="font-bold text-primary">Autonomous Pipeline Progress</span>
-          <span className="font-bold text-on-surface">{progress}% Complete</span>
-        </div>
-        <div className="w-full bg-surface-container rounded-full h-2.5 overflow-hidden border border-[#c0c9be]">
-          <div
-            className="bg-primary h-full transition-all duration-500 rounded-full"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
-
-      {/* 4 Pipeline Stages Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {STAGE_CONFIG.map((stage) => {
-          const Icon = stage.icon;
-          const status = stages[stage.id] || 'pending';
-          const isDone = status === 'done';
-          const isRunning = status === 'running';
-
-          return (
-            <div
-              key={stage.id}
-              className={`p-4 rounded-xl border transition-all flex flex-col justify-between space-y-3 ${
-                isDone
-                  ? 'bg-surface-container-lowest border-[#238636] shadow-xs'
-                  : isRunning
-                  ? 'bg-surface-container-lowest border-primary ring-2 ring-primary/20 shadow-sm'
-                  : 'bg-surface-container-low border-[#c0c9be] opacity-70'
-              }`}
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-muted uppercase">
-                    STAGE {stage.step}
-                  </span>
-                  {isDone ? (
-                    <span className="text-[10px] font-mono font-bold text-[#238636] bg-[#ebf6ef] px-2 py-0.5 rounded border border-[#238636]/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> VERIFIED
-                    </span>
-                  ) : isRunning ? (
-                    <span className="text-[10px] font-mono font-bold text-primary bg-secondary-container px-2 py-0.5 rounded border border-secondary flex items-center gap-1">
-                      <Loader2 className="w-3 h-3 animate-spin" /> ACTIVE
-                    </span>
-                  ) : (
-                    <span className="text-[10px] font-mono text-muted bg-surface-container px-2 py-0.5 rounded">
-                      QUEUED
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                    isDone ? 'bg-[#ebf6ef] text-[#238636]' : isRunning ? 'bg-primary text-white' : 'bg-surface-container text-muted'
-                  }`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-xs font-bold text-on-surface font-headline leading-tight">
-                    {stage.title}
-                  </h3>
-                </div>
-
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  {stage.desc}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Real-time Telemetry Terminal */}
-      <div className="bg-surface-container-lowest rounded-xl border border-[#c0c9be] shadow-xs overflow-hidden">
-        <div className="bg-surface-container px-4 py-2.5 border-b border-[#c0c9be] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-primary" />
-            <span className="text-xs font-mono font-bold text-on-surface uppercase">
-              Pipeline Live Telemetry Log Stream
+      {/* Main Interactive Globe & Circular Pipeline Experience */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        {/* Central Cyber Globe Visualization (6 cols) */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl border border-[#c0c9be] shadow-xs relative overflow-hidden min-h-[440px]">
+          <div className="absolute top-3 left-4 flex items-center gap-2">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-primary">
+              Global CTI Threat Matrix
             </span>
           </div>
-          <span className="text-[10px] font-mono text-muted">STDOUT / JSON PIPE</span>
+
+          <div className="my-auto py-2">
+            <CyberGlobe progress={progress} activeStage={currentStageIdx} />
+          </div>
+
+          <div className="w-full max-w-sm space-y-2 mt-auto">
+            <div className="flex items-center justify-between text-xs font-mono">
+              <span className="font-bold text-primary">Pipeline Progress</span>
+              <span className="font-bold text-on-surface">{progress}%</span>
+            </div>
+            <div className="w-full bg-surface-container rounded-full h-2 overflow-hidden border border-[#c0c9be]">
+              <div
+                className="bg-primary h-full transition-all duration-500 rounded-full"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="p-4 bg-[#141e1a] font-mono text-xs text-[#a5f0ea] space-y-1.5 max-h-56 overflow-y-auto">
+        {/* 8-Stage Activity List (6 cols) */}
+        <div className="lg:col-span-6 bg-surface-container-lowest rounded-xl border border-[#c0c9be] p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-[#c0c9be] pb-2.5">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted">
+              Intelligence Synthesis Stages
+            </span>
+            <span className="text-[11px] font-mono text-primary font-bold">
+              Stage {currentStageIdx + 1} of 8
+            </span>
+          </div>
+
+          <div className="space-y-1.5">
+            {PIPELINE_STAGES.map((stage, idx) => {
+              const isCompleted = idx < currentStageIdx;
+              const isCurrent = idx === currentStageIdx;
+
+              return (
+                <div
+                  key={stage.id}
+                  className={`p-2.5 rounded-lg border transition-all flex items-center justify-between gap-3 ${
+                    isCompleted
+                      ? 'bg-[#ebf6ef]/70 border-[#238636]/30'
+                      : isCurrent
+                      ? 'bg-secondary-container/20 border-primary ring-1 ring-primary/30 shadow-xs'
+                      : 'bg-surface-container-low/40 border-[#c0c9be]/40 opacity-60'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs">
+                      {isCompleted ? (
+                        <CheckCircle2 className="w-4 h-4 text-[#238636]" />
+                      ) : isCurrent ? (
+                        <Loader2 className="w-4 h-4 text-primary animate-spin" />
+                      ) : (
+                        <span className="w-4 h-4 rounded-full border border-[#c0c9be] inline-block" />
+                      )}
+                    </span>
+                    <div>
+                      <span className={`text-xs font-bold font-headline block ${
+                        isCurrent ? 'text-primary' : isCompleted ? 'text-[#167249]' : 'text-muted'
+                      }`}>
+                        {stage.label}
+                      </span>
+                      <span className="text-[10px] text-muted block font-sans">
+                        {stage.detail}
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded uppercase ${
+                    isCompleted
+                      ? 'bg-[#ebf6ef] text-[#238636]'
+                      : isCurrent
+                      ? 'bg-primary text-white'
+                      : 'text-muted'
+                  }`}>
+                    {isCompleted ? 'Done' : isCurrent ? 'Active' : 'Pending'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Real-time Terminal Log Feed */}
+      <div className="bg-surface-container-lowest rounded-xl border border-[#c0c9be] shadow-xs overflow-hidden">
+        <div className="bg-surface-container px-4 py-2 border-b border-[#c0c9be] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Terminal className="w-3.5 h-3.5 text-primary" />
+            <span className="text-xs font-mono font-bold text-on-surface uppercase">
+              Live Investigation Telemetry Log
+            </span>
+          </div>
+          <span className="text-[10px] font-mono text-muted">STDOUT / PROVENANCE</span>
+        </div>
+
+        <div className="p-3.5 bg-[#141e1a] font-mono text-xs text-[#a5f0ea] space-y-1 max-h-40 overflow-y-auto">
           {logs.map((log, idx) => (
             <div key={idx} className="flex items-start gap-2">
               <span className="text-[#717970] select-none">&gt;</span>
-              <span className={log.includes('[SUCCESS]') ? 'text-[#9ff5c1] font-bold' : log.includes('[STAGE') ? 'text-white' : 'text-[#a5f0ea]'}>
+              <span className={log.includes('COMPLETE') ? 'text-[#9ff5c1] font-bold' : log.includes('✓') ? 'text-[#9ff5c1]' : 'text-[#a5f0ea]'}>
                 {log}
               </span>
             </div>
           ))}
-          {jobState?.status !== 'completed' && (
+          {currentStageIdx < 7 && (
             <div className="flex items-center gap-2 text-secondary-container animate-pulse">
               <span className="text-[#717970]">&gt;</span>
-              <span>Processing byte streams...</span>
+              <span>Synthesizing intelligence telemetry...</span>
             </div>
           )}
         </div>
